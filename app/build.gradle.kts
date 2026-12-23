@@ -13,8 +13,8 @@ android {
         applicationId = "de.alldebrid.material"
         minSdk = 26
         targetSdk = 35
-        versionCode = 11
-        versionName = "1.0.0-pre.6"
+        versionCode = 12
+        versionName = "1.0.0-pre.7"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }

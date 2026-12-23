@@ -43,25 +43,29 @@ class MagnetCheckWorker(
         }
 
         val readyMagnets = magnets.filter { it.isReady }
+        val currentReadyIds = readyMagnets.map { it.id.toString() }.toSet()
         val knownReadyIds = app.container.settingsRepository.getNotifiedMagnetIds()
 
         // First run seeds currently ready magnets so we don't spam notifications for old ones
         if (knownReadyIds.isEmpty()) {
-            app.container.settingsRepository.saveNotifiedMagnetIds(
-                readyMagnets.map { it.id.toString() }.toSet()
-            )
+            app.container.settingsRepository.saveNotifiedMagnetIds(currentReadyIds)
             return Result.success()
         }
 
-        val newlyReady = readyMagnets.filter { it.id.toString() !in knownReadyIds }
+        val nowSeconds = System.currentTimeMillis() / 1000L
+        val newlyReady = readyMagnets.filter { magnet ->
+            if (magnet.id.toString() in knownReadyIds) return@filter false
+            val effectiveDate = if (magnet.completionDate > 0L) magnet.completionDate else magnet.uploadDate
+            effectiveDate <= 0L || (nowSeconds - effectiveDate) <= MAX_NOTIFY_AGE_SECONDS
+        }
         if (newlyReady.isNotEmpty()) {
             newlyReady.forEach { magnet ->
                 postReadyNotification(applicationContext, magnet.id, magnet.filename)
             }
         }
 
-        val updatedIds = (knownReadyIds + readyMagnets.map { it.id.toString() }).toList().takeLast(200).toSet()
-        app.container.settingsRepository.saveNotifiedMagnetIds(updatedIds)
+        // Persist all currently ready magnet IDs without arbitrary truncation so accounts with >200 magnets never loop
+        app.container.settingsRepository.saveNotifiedMagnetIds(currentReadyIds)
         return Result.success()
     }
 
@@ -104,6 +108,7 @@ class MagnetCheckWorker(
         const val CHANNEL_ID = "magnet_ready_channel"
         const val WORK_NAME = "alldebrid_magnet_check_work"
         const val ACTION_OPEN_MAGNETS = "de.alldebrid.material.OPEN_MAGNETS"
+        private const val MAX_NOTIFY_AGE_SECONDS = 24L * 60L * 60L
 
         fun createNotificationChannel(context: Context) {
             val name = context.getString(R.string.notification_channel_magnets_name)

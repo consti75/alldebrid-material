@@ -108,11 +108,9 @@ class MagnetsViewModel(
     }
 
     private suspend fun syncSeenReadyMagnets(magnets: List<MagnetStatus>) {
-        val readyIds = magnets.filter { it.isReady }.map { it.id.toString() }
+        val readyIds = magnets.filter { it.isReady }.map { it.id.toString() }.toSet()
         if (readyIds.isNotEmpty()) {
-            val existing = settingsRepository.getNotifiedMagnetIds()
-            val merged = (existing + readyIds).toList().takeLast(200).toSet()
-            settingsRepository.saveNotifiedMagnetIds(merged)
+            settingsRepository.saveNotifiedMagnetIds(readyIds)
         }
     }
 

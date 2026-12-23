@@ -9,8 +9,12 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -22,10 +26,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CardGiftcard
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CloudQueue
@@ -52,6 +62,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -71,18 +82,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.alldebrid.material.BuildConfig
 import de.alldebrid.material.R
+import de.alldebrid.material.data.local.AppAccentColor
 import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.data.local.DownloaderPreference
 import de.alldebrid.material.data.local.PlayerPreference
@@ -90,8 +104,10 @@ import de.alldebrid.material.data.local.ThemeMode
 import de.alldebrid.material.data.model.UserInfo
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.ErrorBanner
+import de.alldebrid.material.ui.components.GlassBlockCard
 import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.StatusPill
+import de.alldebrid.material.ui.theme.accentPreviewColor
 import de.alldebrid.material.updater.AppUpdater
 import de.alldebrid.material.util.Formatters
 import de.alldebrid.material.util.MediaActions
@@ -142,12 +158,7 @@ fun AccountScreen(
         item(key = "auth_section") {
             when (val auth = authState) {
                 is AuthState.Loading -> {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                        )
-                    ) {
+                    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -195,7 +206,8 @@ fun AccountScreen(
                             isRefreshing = uiState.isRefreshingUser,
                             onRefresh = viewModel::refreshUser,
                             onLogoutClick = { showLogoutConfirm = true },
-                            onClearNotification = viewModel::clearNotification
+                            onClearNotification = viewModel::clearNotification,
+                            onOpenFidelity = { MediaActions.openInBrowser(context, "https://alldebrid.com/fidelity/") }
                         )
                         QuickAccessCard(
                             username = auth.user.username,
@@ -214,7 +226,7 @@ fun AccountScreen(
             AppearanceSettingsCard(
                 settings = settings,
                 onThemeModeChange = viewModel::setThemeMode,
-                onDynamicColorChange = viewModel::setDynamicColor,
+                onAccentColorChange = viewModel::setAccentColor,
                 onGlassDesignChange = viewModel::setGlassDesign,
                 onShowNavLabelsChange = viewModel::setShowNavLabels
             )
@@ -344,12 +356,7 @@ private fun SignInCard(
     onSubmitManualKey: () -> Unit,
     onOpenApiKeyPage: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -517,12 +524,9 @@ private fun EmailVerificationCard(
     onResend: () -> Unit,
     onCancel: () -> Unit
 ) {
-    Card(
+    GlassBlockCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-        )
+        highlighted = true
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -568,14 +572,10 @@ private fun AccountProfileCard(
     isRefreshing: Boolean,
     onRefresh: () -> Unit,
     onLogoutClick: () -> Unit,
-    onClearNotification: (String) -> Unit
+    onClearNotification: (String) -> Unit,
+    onOpenFidelity: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -692,6 +692,74 @@ private fun AccountProfileCard(
                 }
             }
 
+            // Fidelity points reward hint (150 points = 30 days / 1 month free Premium)
+            val freeMonths = user.fidelityPoints / 150
+            val freeDays = freeMonths * 30
+            val pointsNeeded = (150 - (user.fidelityPoints % 150)).coerceAtLeast(1)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(
+                        if (freeMonths > 0) {
+                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                        }
+                    )
+                    .clickable(onClick = onOpenFidelity)
+                    .padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CardGiftcard,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Text(
+                        text = if (freeMonths > 0) {
+                            stringResource(R.string.account_fidelity_redeemable, freeMonths, freeDays)
+                        } else {
+                            stringResource(R.string.account_fidelity_progress, pointsNeeded)
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                if (freeMonths == 0) {
+                    LinearProgressIndicator(
+                        progress = { (user.fidelityPoints.coerceIn(0, 150) / 150f) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(CircleShape)
+                    )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        FilledTonalButton(
+                            onClick = onOpenFidelity,
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                        ) {
+                            Text(stringResource(R.string.account_fidelity_redeem_button))
+                            Spacer(Modifier.width(4.dp))
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.size(15.dp)
+                            )
+                        }
+                    }
+                }
+            }
+
             if (user.remainingTrialQuota != null) {
                 Text(
                     text = stringResource(
@@ -741,12 +809,7 @@ private fun QuickAccessCard(
     onOpenBilling: () -> Unit,
     onOpenAccountWeb: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             ListItem(
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -788,16 +851,11 @@ private fun QuickAccessCard(
 private fun AppearanceSettingsCard(
     settings: AppSettings,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onDynamicColorChange: (Boolean) -> Unit,
+    onAccentColorChange: (AppAccentColor) -> Unit,
     onGlassDesignChange: (Boolean) -> Unit,
     onShowNavLabelsChange: (Boolean) -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -833,27 +891,93 @@ private fun AppearanceSettingsCard(
                 }
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.settings_dynamic_color),
-                            style = MaterialTheme.typography.bodyLarge
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_dynamic_color_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+            HorizontalDivider()
+
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_accent_color),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = stringResource(R.string.settings_accent_color_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                val availableColors = remember {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        AppAccentColor.entries
+                    } else {
+                        AppAccentColor.entries.filter { it != AppAccentColor.DYNAMIC }
                     }
-                    Switch(
-                        checked = settings.dynamicColor,
-                        onCheckedChange = onDynamicColorChange
-                    )
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    availableColors.forEach { accent ->
+                        val selected = settings.accentColor == accent
+                        val swatchColor = if (accent == AppAccentColor.DYNAMIC) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            accentPreviewColor(accent)
+                        }
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable { onAccentColorChange(accent) }
+                                .padding(horizontal = 4.dp, vertical = 4.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(swatchColor)
+                                    .then(
+                                        if (selected) {
+                                            Modifier.border(
+                                                width = 2.5.dp,
+                                                color = MaterialTheme.colorScheme.onSurface,
+                                                shape = CircleShape
+                                            )
+                                        } else {
+                                            Modifier
+                                        }
+                                    ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(20.dp)
+                                    )
+                                } else if (accent == AppAccentColor.DYNAMIC) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.AutoAwesome,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                            Text(
+                                text = accentColorLabel(accent),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
                 }
             }
 
@@ -909,6 +1033,17 @@ private fun AppearanceSettingsCard(
 }
 
 @Composable
+private fun accentColorLabel(color: AppAccentColor): String = when (color) {
+    AppAccentColor.DYNAMIC -> stringResource(R.string.accent_color_dynamic)
+    AppAccentColor.BLUE -> stringResource(R.string.accent_color_blue)
+    AppAccentColor.EMERALD -> stringResource(R.string.accent_color_emerald)
+    AppAccentColor.PURPLE -> stringResource(R.string.accent_color_purple)
+    AppAccentColor.TEAL -> stringResource(R.string.accent_color_teal)
+    AppAccentColor.AMBER -> stringResource(R.string.accent_color_amber)
+    AppAccentColor.ROSE -> stringResource(R.string.accent_color_rose)
+}
+
+@Composable
 private fun BehaviorSettingsCard(
     settings: AppSettings,
     onPlayerClick: () -> Unit,
@@ -917,12 +1052,7 @@ private fun BehaviorSettingsCard(
     onMagnetNotificationsChange: (Boolean) -> Unit,
     onOpenLanguageSettings: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             ListItem(
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -1038,6 +1168,7 @@ fun downloaderLabel(pref: DownloaderPreference): String = when (pref) {
     DownloaderPreference.EXTERNAL_CHOOSER -> stringResource(R.string.downloader_external_chooser)
     DownloaderPreference.IDM -> "1DM / 1DM+"
     DownloaderPreference.ADM -> "ADM"
+    DownloaderPreference.MY_JDOWNLOADER -> stringResource(R.string.downloader_my_jdownloader)
 }
 
 @Composable
@@ -1047,12 +1178,7 @@ private fun UpdateSettingsCard(
     onIncludePrereleasesChange: (Boolean) -> Unit,
     onCheckNow: () -> Unit
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(vertical = 4.dp)) {
             ListItem(
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),

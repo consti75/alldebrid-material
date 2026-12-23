@@ -12,7 +12,7 @@
     <string name="title_unlock">Débrider des liens</string>
     <string name="title_magnets">Magnets &amp; Torrents</string>
     <string name="title_hosts">Hébergeurs &amp; Quotas</string>
-    <string name="title_history">Historique &amp; Sauvegardés</string>
+    <string name="title_history">Historique &amp; Favoris</string>
     <string name="title_account">Compte &amp; Paramètres</string>
 
     <!-- Common actions -->
@@ -169,14 +169,14 @@
     <string name="hosts_simu_dl">Simultanés : %1$d</string>
 
     <!-- History & Saved Screen -->
-    <string name="history_tab_saved">Sauvegardés (%1$d)</string>
+    <string name="history_tab_saved">Favoris (%1$d)</string>
     <string name="history_tab_recent">Historique (%1$d)</string>
     <string name="history_search_placeholder">Rechercher des liens…</string>
     <string name="history_purge_button">Vider l\'historique</string>
     <string name="history_purge_confirm_title">Vider l\'historique récent ?</string>
     <string name="history_purge_confirm_message">Cela supprimera définitivement tous les liens récents de votre historique AllDebrid.</string>
-    <string name="history_saved_empty_title">Aucun lien sauvegardé</string>
-    <string name="history_saved_empty_subtitle">Sauvegardez vos liens débridés ou fichiers magnet pour y accéder ici à tout moment.</string>
+    <string name="history_saved_empty_title">Aucun favori</string>
+    <string name="history_saved_empty_subtitle">Ajoutez des liens débridés, des fichiers ou des magnets complets en favoris pour y accéder ici à tout moment.</string>
     <string name="history_recent_empty_title">Aucun historique récent</string>
     <string name="history_recent_empty_subtitle">AllDebrid désactive l\'historique par défaut. Activez-le dans les paramètres de votre compte AllDebrid pour afficher vos liens des 3 derniers jours.</string>
     <string name="history_open_account_settings">Ouvrir les paramètres AllDebrid</string>
@@ -255,4 +255,26 @@
     <string name="settings_glass_design_desc">Effet verre dépoli avec flou en direct sous la barre flottante</string>
     <string name="settings_nav_labels">Libellés de la barre</string>
     <string name="settings_nav_labels_desc">Afficher le texte sous les icônes de la barre de navigation</string>
+    <!-- v1.0.0-pre.6: Favorites, MyJDownloader, Fidelity Hints & Accent Colors -->
+    <string name="magnets_favorite_added">Magnet ajouté aux favoris</string>
+    <string name="magnets_favorite_removed">Magnet retiré des favoris</string>
+    <string name="magnets_favorite_add_cd">Ajouter le magnet aux favoris</string>
+    <string name="magnets_favorite_remove_cd">Retirer le magnet des favoris</string>
+    <string name="history_favorite_magnets_header">Magnets favoris (App)</string>
+    <string name="history_favorite_links_header">Liens favoris</string>
+    <string name="history_favorite_magnet_badge">Magnet</string>
+    <string name="downloader_my_jdownloader">MyJDownloader (Envoyer vers PC)</string>
+    <string name="downloader_myjd_not_installed">Application MyJDownloader non installée — ouverture du partage</string>
+    <string name="account_fidelity_redeemable">Vous pouvez obtenir %1$d mois gratuit(s) (%2$d jours) de Premium avec vos points !</string>
+    <string name="account_fidelity_progress">Encore %1$d points pour 1 mois gratuit (30 jours) de Premium (150 pts)</string>
+    <string name="account_fidelity_redeem_button">Échanger</string>
+    <string name="settings_accent_color">Couleur d\'accentuation</string>
+    <string name="settings_accent_color_desc">Choisissez une palette fixe ou la couleur dynamique du système</string>
+    <string name="accent_color_dynamic">Système</string>
+    <string name="accent_color_blue">Bleu</string>
+    <string name="accent_color_emerald">Émeraude</string>
+    <string name="accent_color_purple">Violet</string>
+    <string name="accent_color_teal">Turquoise</string>
+    <string name="accent_color_amber">Ambre</string>
+    <string name="accent_color_rose">Rose</string>
 </resources>

@@ -39,8 +39,6 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -77,6 +75,7 @@ import de.alldebrid.material.data.model.StreamQuality
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.EmptyStateCard
 import de.alldebrid.material.ui.components.ErrorBanner
+import de.alldebrid.material.ui.components.GlassBlockCard
 import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.SignInRequiredCard
 import de.alldebrid.material.ui.components.StatusPill
@@ -266,12 +265,9 @@ private fun ClipboardSuggestionCard(
     onPasteOnly: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    Card(
+    GlassBlockCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-        )
+        highlighted = true
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -329,12 +325,7 @@ private fun UnlockInputCard(
     val isBusy = uiState.isUnlocking || uiState.isCheckingInfo || uiState.isResolvingRedirector
     val hasInput = uiState.inputText.isNotBlank()
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -463,12 +454,7 @@ private fun LinkInfosCard(
     onUnlockAllValid: () -> Unit
 ) {
     val validCount = infos.count { it.errorCode == null }
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -556,12 +542,7 @@ private fun UnlockedResultCard(
     val displayTitle = unlocked?.filename?.ifBlank { item.originalLink } ?: item.originalLink
     val directUrl = unlocked?.link.orEmpty()
 
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
-    ) {
+    GlassBlockCard(modifier = Modifier.fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)

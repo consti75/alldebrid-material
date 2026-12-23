@@ -12,7 +12,7 @@
     <string name="title_unlock">Unlock Links</string>
     <string name="title_magnets">Magnets &amp; Torrents</string>
     <string name="title_hosts">Hosts &amp; Quotas</string>
-    <string name="title_history">History &amp; Saved</string>
+    <string name="title_history">History &amp; Favorites</string>
     <string name="title_account">Account &amp; Settings</string>
 
     <!-- Common actions -->
@@ -168,14 +168,14 @@
     <string name="hosts_simu_dl">Slots: %1$d</string>
 
     <!-- History & Saved Screen -->
-    <string name="history_tab_saved">Saved (%1$d)</string>
+    <string name="history_tab_saved">Favorites (%1$d)</string>
     <string name="history_tab_recent">History (%1$d)</string>
     <string name="history_search_placeholder">Search links…</string>
     <string name="history_purge_button">Clear history</string>
     <string name="history_purge_confirm_title">Clear recent history?</string>
     <string name="history_purge_confirm_message">This permanently removes all recent links from your AllDebrid history.</string>
-    <string name="history_saved_empty_title">No saved links</string>
-    <string name="history_saved_empty_subtitle">Save unlocked links or magnet files to access them here anytime.</string>
+    <string name="history_saved_empty_title">No favorites yet</string>
+    <string name="history_saved_empty_subtitle">Favorite unlocked links, magnet files, or complete magnets to access them here anytime.</string>
     <string name="history_recent_empty_title">No recent history</string>
     <string name="history_recent_empty_subtitle">AllDebrid disables recent link logging by default. Enable it in your AllDebrid account settings to see links from the last 3 days here.</string>
     <string name="history_open_account_settings">Open AllDebrid settings</string>
@@ -254,4 +254,26 @@
     <string name="settings_glass_design_desc">Translucent frosted-glass effect with live blur behind the floating bar</string>
     <string name="settings_nav_labels">Navigation bar labels</string>
     <string name="settings_nav_labels_desc">Show tab titles below icons in the floating bottom bar</string>
+    <!-- v1.0.0-pre.6: Favorites, MyJDownloader, Fidelity Hints & Accent Colors -->
+    <string name="magnets_favorite_added">Magnet added to Favorites</string>
+    <string name="magnets_favorite_removed">Magnet removed from Favorites</string>
+    <string name="magnets_favorite_add_cd">Add magnet to favorites</string>
+    <string name="magnets_favorite_remove_cd">Remove magnet from favorites</string>
+    <string name="history_favorite_magnets_header">Favorite Magnets (App)</string>
+    <string name="history_favorite_links_header">Favorite Links</string>
+    <string name="history_favorite_magnet_badge">Magnet</string>
+    <string name="downloader_my_jdownloader">MyJDownloader (Send to PC)</string>
+    <string name="downloader_myjd_not_installed">MyJDownloader app not installed — opening share menu</string>
+    <string name="account_fidelity_redeemable">You can redeem %1$d free month(s) (%2$d days) of AllDebrid Premium!</string>
+    <string name="account_fidelity_progress">%1$d more points until 1 free month (30 days) of Premium (150 pts)</string>
+    <string name="account_fidelity_redeem_button">Redeem</string>
+    <string name="settings_accent_color">Accent color</string>
+    <string name="settings_accent_color_desc">Choose a color theme or use your Android wallpaper color</string>
+    <string name="accent_color_dynamic">System</string>
+    <string name="accent_color_blue">Blue</string>
+    <string name="accent_color_emerald">Emerald</string>
+    <string name="accent_color_purple">Purple</string>
+    <string name="accent_color_teal">Teal</string>
+    <string name="accent_color_amber">Amber</string>
+    <string name="accent_color_rose">Rose</string>
 </resources>

@@ -12,7 +12,7 @@
     <string name="title_unlock">Links entsperren</string>
     <string name="title_magnets">Magnets &amp; Torrents</string>
     <string name="title_hosts">Hoster &amp; Quotas</string>
-    <string name="title_history">Verlauf &amp; Gespeichert</string>
+    <string name="title_history">Verlauf &amp; Favoriten</string>
     <string name="title_account">Account &amp; Einstellungen</string>
 
     <!-- Common actions -->
@@ -168,14 +168,14 @@
     <string name="hosts_simu_dl">Slots: %1$d</string>
 
     <!-- History & Saved Screen -->
-    <string name="history_tab_saved">Gespeichert (%1$d)</string>
+    <string name="history_tab_saved">Favoriten (%1$d)</string>
     <string name="history_tab_recent">Verlauf (%1$d)</string>
     <string name="history_search_placeholder">Links durchsuchen…</string>
     <string name="history_purge_button">Verlauf leeren</string>
     <string name="history_purge_confirm_title">Verlauf vollständig leeren?</string>
     <string name="history_purge_confirm_message">Alle Einträge im aktuellen AllDebrid-Verlauf werden dauerhaft gelöscht.</string>
-    <string name="history_saved_empty_title">Keine gespeicherten Links</string>
-    <string name="history_saved_empty_subtitle">Speichere entsperrte Links oder Magnet-Dateien, um sie hier jederzeit griffbereit zu haben.</string>
+    <string name="history_saved_empty_title">Noch keine Favoriten</string>
+    <string name="history_saved_empty_subtitle">Favorisiere entsperrte Links, Magnet-Dateien oder komplette Magnets, um sie hier jederzeit griffbereit zu haben.</string>
     <string name="history_recent_empty_title">Kein Verlauf vorhanden</string>
     <string name="history_recent_empty_subtitle">AllDebrid deaktiviert das Verlaufs-Logging standardmäßig. Aktiviere es in deinen AllDebrid Account-Einstellungen, um Links der letzten 3 Tage hier zu sehen.</string>
     <string name="history_open_account_settings">AllDebrid-Einstellungen öffnen</string>
@@ -254,4 +254,26 @@
     <string name="settings_glass_design_desc">Durchscheinende Milchglas-Optik mit Live-Unschärfe hinter der schwebenden Leiste</string>
     <string name="settings_nav_labels">Beschriftungen in der Leiste</string>
     <string name="settings_nav_labels_desc">Wörter unter den Symbolen der unteren Navigationsleiste anzeigen</string>
+    <!-- v1.0.0-pre.6: Favorites, MyJDownloader, Fidelity Hints & Accent Colors -->
+    <string name="magnets_favorite_added">Magnet zu Favoriten hinzugefügt</string>
+    <string name="magnets_favorite_removed">Magnet aus Favoriten entfernt</string>
+    <string name="magnets_favorite_add_cd">Magnet favorisieren</string>
+    <string name="magnets_favorite_remove_cd">Magnet aus Favoriten entfernen</string>
+    <string name="history_favorite_magnets_header">Favorisierte Magnets (App)</string>
+    <string name="history_favorite_links_header">Favorisierte Links</string>
+    <string name="history_favorite_magnet_badge">Magnet</string>
+    <string name="downloader_my_jdownloader">MyJDownloader (an PC senden)</string>
+    <string name="downloader_myjd_not_installed">MyJDownloader-App nicht installiert – Teilen-Menü wird geöffnet</string>
+    <string name="account_fidelity_redeemable">Mit deinen Treuepunkten kannst du dir %1$d Monat(e) (%2$d Tage) Premium kostenlos holen!</string>
+    <string name="account_fidelity_progress">Noch %1$d Punkte bis zu 1 kostenlosen Monat (30 Tage) Premium (150 Punkte)</string>
+    <string name="account_fidelity_redeem_button">Einlösen</string>
+    <string name="settings_accent_color">Akzentfarbe</string>
+    <string name="settings_accent_color_desc">Wähle eine feste App-Farbe oder deine System-Hintergrundfarbe</string>
+    <string name="accent_color_dynamic">System</string>
+    <string name="accent_color_blue">Blau</string>
+    <string name="accent_color_emerald">Smaragd</string>
+    <string name="accent_color_purple">Violett</string>
+    <string name="accent_color_teal">Türkis</string>
+    <string name="accent_color_amber">Bernstein</string>
+    <string name="accent_color_rose">Rosé</string>
 </resources>

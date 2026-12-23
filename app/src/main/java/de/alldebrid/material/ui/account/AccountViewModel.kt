@@ -3,6 +3,7 @@ package de.alldebrid.material.ui.account
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import de.alldebrid.material.data.local.AppAccentColor
 import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.data.local.DownloaderPreference
 import de.alldebrid.material.data.local.PlayerPreference
@@ -262,6 +263,10 @@ class AccountViewModel(
 
     fun setDynamicColor(enabled: Boolean) {
         viewModelScope.launch { settingsRepository.setDynamicColor(enabled) }
+    }
+
+    fun setAccentColor(color: AppAccentColor) {
+        viewModelScope.launch { settingsRepository.setAccentColor(color) }
     }
 
     fun setGlassDesign(enabled: Boolean) {

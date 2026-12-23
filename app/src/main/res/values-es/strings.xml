@@ -12,7 +12,7 @@
     <string name="title_unlock">Desbloquear enlaces</string>
     <string name="title_magnets">Magnets y Torrents</string>
     <string name="title_hosts">Servidores y Cuotas</string>
-    <string name="title_history">Historial y Guardados</string>
+    <string name="title_history">Historial y Favoritos</string>
     <string name="title_account">Cuenta y Ajustes</string>
 
     <!-- Common actions -->
@@ -169,14 +169,14 @@
     <string name="hosts_simu_dl">Simultáneas: %1$d</string>
 
     <!-- History & Saved Screen -->
-    <string name="history_tab_saved">Guardados (%1$d)</string>
+    <string name="history_tab_saved">Favoritos (%1$d)</string>
     <string name="history_tab_recent">Historial (%1$d)</string>
     <string name="history_search_placeholder">Buscar enlaces…</string>
     <string name="history_purge_button">Vaciar historial</string>
     <string name="history_purge_confirm_title">¿Vaciar el historial reciente?</string>
     <string name="history_purge_confirm_message">Esto eliminará permanentemente todos los enlaces recientes de tu historial de AllDebrid.</string>
-    <string name="history_saved_empty_title">Sin enlaces guardados</string>
-    <string name="history_saved_empty_subtitle">Guarda enlaces desbloqueados o archivos magnet para acceder a ellos aquí cuando quieras.</string>
+    <string name="history_saved_empty_title">Sin favoritos</string>
+    <string name="history_saved_empty_subtitle">Marca enlaces desbloqueados, archivos o magnets completos como favoritos para acceder a ellos aquí.</string>
     <string name="history_recent_empty_title">Sin historial reciente</string>
     <string name="history_recent_empty_subtitle">AllDebrid desactiva el historial reciente por defecto. Actívalo en los ajustes de tu cuenta para ver aquí los enlaces de los últimos 3 días.</string>
     <string name="history_open_account_settings">Abrir ajustes de AllDebrid</string>
@@ -255,4 +255,26 @@
     <string name="settings_glass_design_desc">Efecto cristal esmerilado con desenfoque bajo la barra flotante</string>
     <string name="settings_nav_labels">Etiquetas de navegación</string>
     <string name="settings_nav_labels_desc">Mostrar los nombres debajo de los iconos en la barra inferior</string>
+    <!-- v1.0.0-pre.6: Favorites, MyJDownloader, Fidelity Hints & Accent Colors -->
+    <string name="magnets_favorite_added">Magnet añadido a Favoritos</string>
+    <string name="magnets_favorite_removed">Magnet eliminado de Favoritos</string>
+    <string name="magnets_favorite_add_cd">Añadir magnet a favoritos</string>
+    <string name="magnets_favorite_remove_cd">Quitar magnet de favoritos</string>
+    <string name="history_favorite_magnets_header">Magnets favoritos (App)</string>
+    <string name="history_favorite_links_header">Enlaces favoritos</string>
+    <string name="history_favorite_magnet_badge">Magnet</string>
+    <string name="downloader_my_jdownloader">MyJDownloader (Enviar al PC)</string>
+    <string name="downloader_myjd_not_installed">App MyJDownloader no instalada — abriendo menú compartir</string>
+    <string name="account_fidelity_redeemable">¡Puedes canjear %1$d mes(es) gratis (%2$d días) de AllDebrid Premium!</string>
+    <string name="account_fidelity_progress">Faltan %1$d puntos para 1 mes gratis (30 días) de Premium (150 pts)</string>
+    <string name="account_fidelity_redeem_button">Canjear</string>
+    <string name="settings_accent_color">Color de acento</string>
+    <string name="settings_accent_color_desc">Elige un tema de color o usa el color dinámico del sistema</string>
+    <string name="accent_color_dynamic">Sistema</string>
+    <string name="accent_color_blue">Azul</string>
+    <string name="accent_color_emerald">Esmeralda</string>
+    <string name="accent_color_purple">Morado</string>
+    <string name="accent_color_teal">Turquesa</string>
+    <string name="accent_color_amber">Ámbar</string>
+    <string name="accent_color_rose">Rosa</string>
 </resources>

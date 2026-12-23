@@ -8,6 +8,13 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +32,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
@@ -45,17 +53,16 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -76,12 +83,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.alldebrid.material.R
+import de.alldebrid.material.data.local.FavoriteMagnetsStore
 import de.alldebrid.material.data.local.PlaybackProgressStore
 import de.alldebrid.material.data.model.FlattenedMagnetFile
 import de.alldebrid.material.data.model.MagnetFileNode
@@ -89,6 +98,7 @@ import de.alldebrid.material.data.model.MagnetStatus
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.EmptyStateCard
 import de.alldebrid.material.ui.components.ErrorBanner
+import de.alldebrid.material.ui.components.GlassBlockCard
 import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.SignInRequiredCard
 import de.alldebrid.material.ui.components.StatusPill
@@ -111,6 +121,9 @@ fun MagnetsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val favStore = remember(context) { FavoriteMagnetsStore.get(context) }
+    val favoriteMagnets by favStore.favorites.collectAsStateWithLifecycle()
+    val favoriteIds = remember(favoriteMagnets) { favoriteMagnets.map { it.id }.toSet() }
 
     var magnetToDelete by remember { mutableStateOf<MagnetStatus?>(null) }
 
@@ -290,8 +303,15 @@ fun MagnetsScreen(
                 }
             } else {
                 items(items = itemsList, key = { it.id }) { magnet ->
+                    val isFav = magnet.id in favoriteIds
                     MagnetStatusCard(
                         magnet = magnet,
+                        isFavorite = isFav,
+                        onToggleFavorite = {
+                            val nowFav = favStore.toggle(magnet)
+                            val msgRes = if (nowFav) R.string.magnets_favorite_added else R.string.magnets_favorite_removed
+                            Toast.makeText(context, context.getString(msgRes), Toast.LENGTH_SHORT).show()
+                        },
                         onOpenFiles = { viewModel.openMagnetFiles(magnet) },
                         onRestart = { viewModel.restartMagnet(magnet.id) },
                         onDelete = { magnetToDelete = magnet }
@@ -385,6 +405,8 @@ fun MagnetsScreen(
 @Composable
 private fun MagnetStatusCard(
     magnet: MagnetStatus,
+    isFavorite: Boolean,
+    onToggleFavorite: () -> Unit,
     onOpenFiles: () -> Unit,
     onRestart: () -> Unit,
     onDelete: () -> Unit
@@ -395,13 +417,11 @@ private fun MagnetStatusCard(
         else -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
     }
 
-    Card(
+    GlassBlockCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = magnet.isReady, onClick = onOpenFiles),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
+            .clip(RoundedCornerShape(20.dp))
+            .clickable(enabled = magnet.isReady, onClick = onOpenFiles)
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -435,6 +455,17 @@ private fun MagnetStatusCard(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+                    }
+                }
+                if (magnet.isReady) {
+                    IconButton(onClick = onToggleFavorite) {
+                        Icon(
+                            imageVector = if (isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+                            contentDescription = stringResource(
+                                if (isFavorite) R.string.magnets_favorite_remove_cd else R.string.magnets_favorite_add_cd
+                            ),
+                            tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -683,68 +714,91 @@ private fun MagnetFilesBottomSheet(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp)
                 )
-            } else if (searchQuery.isNotBlank()) {
-                if (searchResults.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.magnets_files_search_empty),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(vertical = 16.dp)
-                    )
-                } else {
-                    LazyColumn(
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        items(items = searchResults, key = { "${it.link}_${it.path}" }) { file ->
-                            MagnetFileCard(
-                                file = file,
-                                showParentPath = true,
-                                isBusy = unlockingLink == file.link,
-                                anyBusy = unlockingLink != null,
-                                onDownload = { onDownload(file) },
-                                onStream = { onStream(file) },
-                                onCopy = { onCopy(file) },
-                                onSave = { onSave(file) }
-                            )
-                        }
-                    }
-                }
             } else {
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    items(
-                        items = currentNodes,
-                        key = { node ->
-                            if (node.isFolder) "dir_${folderStack.size}_${node.name}"
-                            else "file_${node.link ?: node.name}_${node.size}"
+                AnimatedContent(
+                    targetState = Triple(
+                        folderStack.size,
+                        folderStack.lastOrNull()?.name.orEmpty(),
+                        searchQuery.isNotBlank()
+                    ),
+                    transitionSpec = {
+                        val enteringSearch = targetState.third != initialState.third
+                        if (enteringSearch) {
+                            fadeIn(tween(180)) togetherWith fadeOut(tween(140))
+                        } else {
+                            val deeper = targetState.first > initialState.first
+                            (slideInHorizontally(tween(220)) { if (deeper) it / 6 else -it / 6 } + fadeIn(tween(180)))
+                                .togetherWith(
+                                    slideOutHorizontally(tween(180)) { if (deeper) -it / 6 else it / 6 } + fadeOut(tween(140))
+                                )
                         }
-                    ) { node ->
-                        if (node.isFolder) {
-                            MagnetFolderCard(
-                                folder = node,
-                                onClick = { folderStack = folderStack + node }
+                    },
+                    label = "magnetFolderNav"
+                ) { (_, _, isSearching) ->
+                    if (isSearching) {
+                        if (searchResults.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.magnets_files_search_empty),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(vertical = 16.dp)
                             )
-                        } else if (node.link != null) {
-                            val currentPath = (folderStack.map { it.name } + node.name).joinToString(" / ")
-                            val flatFile = FlattenedMagnetFile(
-                                name = node.name,
-                                path = currentPath,
-                                size = node.size,
-                                link = node.link
-                            )
-                            MagnetFileCard(
-                                file = flatFile,
-                                showParentPath = false,
-                                isBusy = unlockingLink == flatFile.link,
-                                anyBusy = unlockingLink != null,
-                                onDownload = { onDownload(flatFile) },
-                                onStream = { onStream(flatFile) },
-                                onCopy = { onCopy(flatFile) },
-                                onSave = { onSave(flatFile) }
-                            )
+                        } else {
+                            LazyColumn(
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                items(items = searchResults, key = { "${it.link}_${it.path}" }) { file ->
+                                    MagnetFileCard(
+                                        file = file,
+                                        showParentPath = true,
+                                        isBusy = unlockingLink == file.link,
+                                        anyBusy = unlockingLink != null,
+                                        onDownload = { onDownload(file) },
+                                        onStream = { onStream(file) },
+                                        onCopy = { onCopy(file) },
+                                        onSave = { onSave(file) }
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            items(
+                                items = currentNodes,
+                                key = { node ->
+                                    if (node.isFolder) "dir_${folderStack.size}_${node.name}"
+                                    else "file_${node.link ?: node.name}_${node.size}"
+                                }
+                            ) { node ->
+                                if (node.isFolder) {
+                                    MagnetFolderCard(
+                                        folder = node,
+                                        onClick = { folderStack = folderStack + node }
+                                    )
+                                } else if (node.link != null) {
+                                    val currentPath = (folderStack.map { it.name } + node.name).joinToString(" / ")
+                                    val flatFile = FlattenedMagnetFile(
+                                        name = node.name,
+                                        path = currentPath,
+                                        size = node.size,
+                                        link = node.link
+                                    )
+                                    MagnetFileCard(
+                                        file = flatFile,
+                                        showParentPath = false,
+                                        isBusy = unlockingLink == flatFile.link,
+                                        anyBusy = unlockingLink != null,
+                                        onDownload = { onDownload(flatFile) },
+                                        onStream = { onStream(flatFile) },
+                                        onCopy = { onCopy(flatFile) },
+                                        onSave = { onSave(flatFile) }
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -762,13 +816,12 @@ private fun MagnetFolderCard(
     val fileCount = remember(folder) { folder.totalFilesCount() }
     val totalSize = remember(folder) { folder.totalSize() }
 
-    Card(
+    GlassBlockCard(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
             .clickable(onClick = onClick),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
+        shape = RoundedCornerShape(18.dp)
     ) {
         Row(
             modifier = Modifier
@@ -830,11 +883,9 @@ private fun MagnetFileCard(
         else -> Icons.AutoMirrored.Rounded.InsertDriveFile
     }
 
-    Card(
+    GlassBlockCard(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        )
+        shape = RoundedCornerShape(18.dp)
     ) {
         Column(
             modifier = Modifier.padding(12.dp),

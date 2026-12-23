@@ -1,10 +1,12 @@
 package de.alldebrid.material.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -30,6 +33,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -74,16 +80,19 @@ import kotlin.math.roundToInt
 /** Extra bottom clearance so scrollable lists clear the floating pill navigation bar cleanly. */
 val LocalBottomBarSpace = staticCompositionLocalOf { 0.dp }
 
+/** Whether MEGA-Untis-style glass cards and blurred floating surfaces are enabled. */
+val LocalGlassDesign = staticCompositionLocalOf { true }
+
 object FloatingBarDefaults {
-    val BarHeight = 64.dp
-    val BarBottomMargin = 12.dp
-    val ActionHeight = 52.dp
+    val BarHeight = 68.dp
+    val BarBottomMargin = 10.dp
+    val ActionHeight = 56.dp
     val BarInset = 6.dp
-    val SlotMaxWidth = 96.dp
+    val SlotMaxWidth = 112.dp
     val LabelPadding = 4.dp
     val EdgeWidth = 1.dp
 
-    val BottomBarClearance: Dp = BarHeight + BarBottomMargin + 12.dp
+    val BottomBarClearance: Dp = BarHeight + BarBottomMargin + 22.dp
 
     @Composable
     fun isDark(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
@@ -93,9 +102,9 @@ object FloatingBarDefaults {
         val dark = isDark()
         return if (glass) {
             if (selected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (dark) 0.58f else 0.76f)
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (dark) 0.62f else 0.78f)
             } else {
-                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.36f else 0.62f)
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.42f else 0.68f)
             }
         } else {
             if (selected) {
@@ -116,9 +125,9 @@ object FloatingBarDefaults {
         val dark = isDark()
         if (glass) {
             val top = if (selected) {
-                MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.65f else 0.55f)
+                MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.68f else 0.55f)
             } else {
-                Color.White.copy(alpha = if (dark) 0.24f else 0.65f)
+                Color.White.copy(alpha = if (dark) 0.26f else 0.70f)
             }
             val bottom = if (selected) {
                 MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.22f else 0.20f)
@@ -136,6 +145,81 @@ object FloatingBarDefaults {
     }
 }
 
+/**
+ * MEGA-Untis-inspired glass card block:
+ * renders as frosted translucent glass with a subtle top highlight sheen and crisp 1dp rim border
+ * when glass design is enabled, or as a standard Material 3 elevated card otherwise.
+ */
+@Composable
+fun GlassBlockCard(
+    modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(20.dp),
+    highlighted: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val glass = LocalGlassDesign.current
+    if (!glass) {
+        Card(
+            modifier = modifier.animateContentSize(),
+            shape = shape,
+            colors = CardDefaults.cardColors(
+                containerColor = if (highlighted) {
+                    MaterialTheme.colorScheme.secondaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerLow
+                }
+            ),
+            content = content
+        )
+        return
+    }
+
+    val dark = FloatingBarDefaults.isDark()
+    val base = if (highlighted) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+    val fill = base.copy(alpha = if (dark) 0.36f else 0.56f)
+    val sheen = Brush.verticalGradient(
+        listOf(
+            Color.White.copy(alpha = if (dark) 0.09f else 0.42f),
+            Color.Transparent
+        )
+    )
+    val borderBrush = FloatingBarDefaults.borderBrush(glass = true, selected = highlighted)
+
+    Column(
+        modifier = modifier
+            .animateContentSize()
+            .clip(shape)
+            .background(fill, shape)
+            .background(sheen, shape)
+            .border(BorderStroke(FloatingBarDefaults.EdgeWidth, borderBrush), shape),
+        content = content
+    )
+}
+
+/** Subtle ambient color glow behind glass blocks (like MEGA Untis Glass theme). */
+@Composable
+fun Modifier.glassAmbientBackground(enabled: Boolean): Modifier {
+    if (!enabled) return this.background(MaterialTheme.colorScheme.background)
+    val dark = FloatingBarDefaults.isDark()
+    val bg = MaterialTheme.colorScheme.background
+    val glowTop = MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (dark) 0.22f else 0.35f)
+    val glowBottom = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = if (dark) 0.18f else 0.28f)
+    return this.background(
+        Brush.verticalGradient(
+            colorStops = arrayOf(
+                0.0f to glowTop.compositeOver(bg),
+                0.35f to bg,
+                0.75f to bg,
+                1.0f to glowBottom.compositeOver(bg)
+            )
+        )
+    )
+}
+
 @Composable
 private fun Modifier.floatingGlassFill(
     glass: Boolean,
@@ -147,7 +231,7 @@ private fun Modifier.floatingGlassFill(
     val solid = color.compositeOver(screen)
     if (!glass || hazeState == null) {
         return this
-            .shadow(elevation = 8.dp, shape = shape, clip = false)
+            .shadow(elevation = 10.dp, shape = shape, clip = false)
             .background(solid, shape)
             .clip(shape)
     }
@@ -155,9 +239,9 @@ private fun Modifier.floatingGlassFill(
         .clip(shape)
         .hazeEffect(hazeState) {
             backgroundColor = screen
-            tints = listOf(HazeTint(solid.copy(alpha = 0.55f)))
+            tints = listOf(HazeTint(solid.copy(alpha = 0.62f)))
             fallbackTint = HazeTint(solid)
-            blurRadius = 24.dp
+            blurRadius = 26.dp
             noiseFactor = 0f
             inputScale = HazeInputScale.Auto
         }
@@ -193,8 +277,8 @@ data class FloatingPillItem(
 
 /**
  * Floating pill navigation bar modeled after MEGA Untis (MegaPillBar):
- * floats above the bottom content with a spring-animated sliding selection pill,
- * optional glass blur (Haze), and optional label hiding.
+ * wider pill with soft bottom scrim fade (preventing harsh overlap at the bottom edge),
+ * spring-animated sliding selection pill, optional Haze glass blur, and hideable labels.
  */
 @Composable
 fun FloatingPillBar(
@@ -204,13 +288,23 @@ fun FloatingPillBar(
     hazeState: HazeState?,
     modifier: Modifier = Modifier
 ) {
+    val bgColor = MaterialTheme.colorScheme.background
     Box(
         modifier = modifier
             .fillMaxWidth()
+            .background(
+                Brush.verticalGradient(
+                    colorStops = arrayOf(
+                        0.0f to Color.Transparent,
+                        0.55f to bgColor.copy(alpha = 0.65f),
+                        1.0f to bgColor.copy(alpha = 0.96f)
+                    )
+                )
+            )
             .windowInsetsPadding(
                 WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
             )
-            .padding(start = 16.dp, end = 16.dp, bottom = FloatingBarDefaults.BarBottomMargin),
+            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = FloatingBarDefaults.BarBottomMargin),
         contentAlignment = Alignment.Center
     ) {
         val shape = CircleShape
@@ -338,7 +432,7 @@ private fun RowScope.PillAction(
             imageVector = item.icon,
             contentDescription = if (showLabel) null else item.label,
             tint = contentColor,
-            modifier = Modifier.size(if (showLabel) 22.dp else 26.dp)
+            modifier = Modifier.size(if (showLabel) 22.dp else 28.dp)
         )
         if (showLabel) {
             Text(

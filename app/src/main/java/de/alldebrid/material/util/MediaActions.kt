@@ -71,8 +71,30 @@ object MediaActions {
                     "com.dv.adm"
                 )
             )
+            DownloaderPreference.MY_JDOWNLOADER -> sendToMyJDownloader(context, url, filename)
             DownloaderPreference.EXTERNAL_CHOOSER -> openExternalChooser(context, url, filename)
         }
+    }
+
+    private fun sendToMyJDownloader(context: Context, url: String, filename: String) {
+        val myJdPkg = "org.appwork.myjdandroid"
+        val isInstalled = runCatching { context.packageManager.getPackageInfo(myJdPkg, 0) }.isSuccess
+        if (isInstalled) {
+            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, url)
+                putExtra(Intent.EXTRA_SUBJECT, filename)
+                setPackage(myJdPkg)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            if (runCatching { context.startActivity(sendIntent) }.isSuccess) return
+        }
+        Toast.makeText(
+            context,
+            context.getString(R.string.downloader_myjd_not_installed),
+            Toast.LENGTH_SHORT
+        ).show()
+        shareText(context, url, filename)
     }
 
     private fun enqueueSystemDownload(context: Context, url: String, filename: String) {

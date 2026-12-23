@@ -12,7 +12,7 @@
     <string name="title_unlock">Sblocca link</string>
     <string name="title_magnets">Magnet e Torrent</string>
     <string name="title_hosts">Host e Quote</string>
-    <string name="title_history">Cronologia e Salvati</string>
+    <string name="title_history">Cronologia e Preferiti</string>
     <string name="title_account">Account e Impostazioni</string>
 
     <!-- Common actions -->
@@ -169,14 +169,14 @@
     <string name="hosts_simu_dl">Slot: %1$d</string>
 
     <!-- History & Saved Screen -->
-    <string name="history_tab_saved">Salvati (%1$d)</string>
+    <string name="history_tab_saved">Preferiti (%1$d)</string>
     <string name="history_tab_recent">Cronologia (%1$d)</string>
     <string name="history_search_placeholder">Cerca link…</string>
     <string name="history_purge_button">Svuota cronologia</string>
     <string name="history_purge_confirm_title">Svuotare la cronologia recente?</string>
     <string name="history_purge_confirm_message">Tutti i link recenti verranno eliminati definitivamente dalla cronologia di AllDebrid.</string>
-    <string name="history_saved_empty_title">Nessun link salvato</string>
-    <string name="history_saved_empty_subtitle">Salva link sbloccati o file magnet per accedervi qui in qualsiasi momento.</string>
+    <string name="history_saved_empty_title">Nessun preferito</string>
+    <string name="history_saved_empty_subtitle">Aggiungi link sbloccati, file o magnet completi ai preferiti per accedervi qui in qualsiasi momento.</string>
     <string name="history_recent_empty_title">Nessuna cronologia recente</string>
     <string name="history_recent_empty_subtitle">AllDebrid disattiva la cronologia per impostazione predefinita. Attivala nelle impostazioni del tuo account AllDebrid per vedere qui i link degli ultimi 3 giorni.</string>
     <string name="history_open_account_settings">Apri impostazioni AllDebrid</string>
@@ -255,4 +255,26 @@
     <string name="settings_glass_design_desc">Effetto vetro satinato con sfocatura in tempo reale sotto la barra flottante</string>
     <string name="settings_nav_labels">Etichette barra di navigazione</string>
     <string name="settings_nav_labels_desc">Mostra i nomi sotto le icone nella barra inferiore</string>
+    <!-- v1.0.0-pre.6: Favorites, MyJDownloader, Fidelity Hints & Accent Colors -->
+    <string name="magnets_favorite_added">Magnet aggiunto ai Preferiti</string>
+    <string name="magnets_favorite_removed">Magnet rimosso dai Preferiti</string>
+    <string name="magnets_favorite_add_cd">Aggiungi magnet ai preferiti</string>
+    <string name="magnets_favorite_remove_cd">Rimuovi magnet dai preferiti</string>
+    <string name="history_favorite_magnets_header">Magnet preferiti (App)</string>
+    <string name="history_favorite_links_header">Link preferiti</string>
+    <string name="history_favorite_magnet_badge">Magnet</string>
+    <string name="downloader_my_jdownloader">MyJDownloader (Invia al PC)</string>
+    <string name="downloader_myjd_not_installed">App MyJDownloader non installata — apertura menu condividi</string>
+    <string name="account_fidelity_redeemable">Puoi riscattare %1$d mese/i gratis (%2$d giorni) di AllDebrid Premium!</string>
+    <string name="account_fidelity_progress">Mancano %1$d punti per 1 mese gratis (30 giorni) di Premium (150 pt)</string>
+    <string name="account_fidelity_redeem_button">Riscatta</string>
+    <string name="settings_accent_color">Colore principale</string>
+    <string name="settings_accent_color_desc">Scegli un tema colore o usa il colore dinamico di sistema</string>
+    <string name="accent_color_dynamic">Sistema</string>
+    <string name="accent_color_blue">Blu</string>
+    <string name="accent_color_emerald">Smeraldo</string>
+    <string name="accent_color_purple">Viola</string>
+    <string name="accent_color_teal">Turchese</string>
+    <string name="accent_color_amber">Ambra</string>
+    <string name="accent_color_rose">Rosa</string>
 </resources>

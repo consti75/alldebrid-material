@@ -18,6 +18,16 @@ enum class ThemeMode {
     SYSTEM, LIGHT, DARK
 }
 
+enum class AppAccentColor {
+    DYNAMIC,
+    BLUE,
+    EMERALD,
+    PURPLE,
+    TEAL,
+    AMBER,
+    ROSE
+}
+
 enum class PlayerPreference {
     INTERNAL_MEDIA3,
     EXTERNAL_CHOOSER,
@@ -28,6 +38,7 @@ enum class PlayerPreference {
 
 enum class DownloaderPreference {
     SYSTEM_DOWNLOAD_MANAGER,
+    MY_JDOWNLOADER,
     EXTERNAL_CHOOSER,
     IDM,
     ADM
@@ -36,6 +47,7 @@ enum class DownloaderPreference {
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
+    val accentColor: AppAccentColor = AppAccentColor.DYNAMIC,
     val glassDesign: Boolean = true,
     val showNavLabels: Boolean = true,
     val playerPreference: PlayerPreference = PlayerPreference.INTERNAL_MEDIA3,
@@ -49,10 +61,16 @@ data class AppSettings(
 class SettingsRepository(private val context: Context) {
 
     val settingsFlow: Flow<AppSettings> = context.settingsDataStore.data.map { prefs ->
+        val storedDynamic = prefs[KEY_DYNAMIC_COLOR] ?: true
+        val storedAccent = prefs[KEY_ACCENT_COLOR]?.let {
+            runCatching { AppAccentColor.valueOf(it) }.getOrNull()
+        } ?: if (storedDynamic) AppAccentColor.DYNAMIC else AppAccentColor.EMERALD
+
         AppSettings(
             themeMode = prefs[KEY_THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
-            dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: true,
+            dynamicColor = storedAccent == AppAccentColor.DYNAMIC,
+            accentColor = storedAccent,
             glassDesign = prefs[KEY_GLASS_DESIGN] ?: true,
             showNavLabels = prefs[KEY_SHOW_NAV_LABELS] ?: true,
             playerPreference = prefs[KEY_PLAYER]?.let { runCatching { PlayerPreference.valueOf(it) }.getOrNull() }
@@ -74,7 +92,17 @@ class SettingsRepository(private val context: Context) {
     }
 
     suspend fun setDynamicColor(enabled: Boolean) {
-        context.settingsDataStore.edit { it[KEY_DYNAMIC_COLOR] = enabled }
+        context.settingsDataStore.edit {
+            it[KEY_DYNAMIC_COLOR] = enabled
+            it[KEY_ACCENT_COLOR] = if (enabled) AppAccentColor.DYNAMIC.name else AppAccentColor.BLUE.name
+        }
+    }
+
+    suspend fun setAccentColor(color: AppAccentColor) {
+        context.settingsDataStore.edit {
+            it[KEY_ACCENT_COLOR] = color.name
+            it[KEY_DYNAMIC_COLOR] = (color == AppAccentColor.DYNAMIC)
+        }
     }
 
     suspend fun setGlassDesign(enabled: Boolean) {
@@ -120,6 +148,7 @@ class SettingsRepository(private val context: Context) {
     companion object {
         private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        private val KEY_ACCENT_COLOR = stringPreferencesKey("accent_color")
         private val KEY_GLASS_DESIGN = booleanPreferencesKey("glass_design")
         private val KEY_SHOW_NAV_LABELS = booleanPreferencesKey("show_nav_labels")
         private val KEY_PLAYER = stringPreferencesKey("player_preference")

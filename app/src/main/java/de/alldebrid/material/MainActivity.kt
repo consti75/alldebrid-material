@@ -9,6 +9,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -36,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -49,7 +57,9 @@ import de.alldebrid.material.ui.components.FloatingBarDefaults
 import de.alldebrid.material.ui.components.FloatingPillBar
 import de.alldebrid.material.ui.components.FloatingPillItem
 import de.alldebrid.material.ui.components.LocalBottomBarSpace
+import de.alldebrid.material.ui.components.LocalGlassDesign
 import de.alldebrid.material.ui.components.UpdateHost
+import de.alldebrid.material.ui.components.glassAmbientBackground
 import de.alldebrid.material.ui.history.HistoryScreen
 import de.alldebrid.material.ui.history.HistoryViewModel
 import de.alldebrid.material.ui.hosts.HostsScreen
@@ -115,18 +125,21 @@ class MainActivity : ComponentActivity() {
             )
             AllDebridMaterialTheme(
                 themeMode = settings.themeMode,
+                accentColor = settings.accentColor,
                 dynamicColor = settings.dynamicColor
             ) {
-                AllDebridApp(
-                    container = container,
-                    settings = settings,
-                    incomingIntent = pendingIntentState,
-                    onIntentConsumed = { pendingIntentState = null }
-                )
-                UpdateHost(
-                    autoCheck = settings.autoUpdateCheck,
-                    includePrereleases = settings.includePrereleases
-                )
+                CompositionLocalProvider(LocalGlassDesign provides settings.glassDesign) {
+                    AllDebridApp(
+                        container = container,
+                        settings = settings,
+                        incomingIntent = pendingIntentState,
+                        onIntentConsumed = { pendingIntentState = null }
+                    )
+                    UpdateHost(
+                        autoCheck = settings.autoUpdateCheck,
+                        includePrereleases = settings.includePrereleases
+                    )
+                }
             }
         }
     }
@@ -230,15 +243,38 @@ private fun AllDebridApp(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .glassAmbientBackground(enabled = settings.glassDesign)
+    ) {
         Scaffold(
             modifier = Modifier
                 .fillMaxSize()
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .then(if (settings.glassDesign) Modifier.hazeSource(state = hazeState) else Modifier),
+            containerColor = Color.Transparent,
             topBar = {
                 LargeTopAppBar(
-                    title = { Text(text = stringResource(currentDestination.titleRes)) },
+                    title = {
+                        AnimatedContent(
+                            targetState = currentDestination,
+                            transitionSpec = {
+                                fadeIn(tween(200)) togetherWith fadeOut(tween(150))
+                            },
+                            label = "topBarTitle"
+                        ) { dest ->
+                            Text(text = stringResource(dest.titleRes))
+                        }
+                    },
+                    colors = if (settings.glassDesign) {
+                        TopAppBarDefaults.largeTopAppBarColors(
+                            containerColor = Color.Transparent,
+                            scrolledContainerColor = Color.Transparent
+                        )
+                    } else {
+                        TopAppBarDefaults.largeTopAppBarColors()
+                    },
                     scrollBehavior = scrollBehavior
                 )
             }
@@ -249,24 +285,39 @@ private fun AllDebridApp(
                         .fillMaxSize()
                         .padding(top = innerPadding.calculateTopPadding())
                 ) {
-                    when (currentDestination) {
-                        AppDestination.UNLOCK -> UnlockScreen(
-                            viewModel = unlockViewModel,
-                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                        )
-                        AppDestination.MAGNETS -> MagnetsScreen(
-                            viewModel = magnetsViewModel,
-                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                        )
-                        AppDestination.HOSTS -> HostsScreen(
-                            viewModel = hostsViewModel,
-                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                        )
-                        AppDestination.HISTORY -> HistoryScreen(
-                            viewModel = historyViewModel,
-                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                        )
-                        AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
+                    AnimatedContent(
+                        targetState = currentDestination,
+                        transitionSpec = {
+                            val forward = targetState.ordinal >= initialState.ordinal
+                            val slideOffset = { width: Int -> if (forward) width / 12 else -width / 12 }
+                            (fadeIn(tween(220)) + slideInHorizontally(tween(220), slideOffset)) togetherWith
+                                (fadeOut(tween(160)) + slideOutHorizontally(tween(160)) { -slideOffset(it) })
+                        },
+                        label = "tabTransition"
+                    ) { destination ->
+                        when (destination) {
+                            AppDestination.UNLOCK -> UnlockScreen(
+                                viewModel = unlockViewModel,
+                                onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                            )
+                            AppDestination.MAGNETS -> MagnetsScreen(
+                                viewModel = magnetsViewModel,
+                                onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                            )
+                            AppDestination.HOSTS -> HostsScreen(
+                                viewModel = hostsViewModel,
+                                onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                            )
+                            AppDestination.HISTORY -> HistoryScreen(
+                                viewModel = historyViewModel,
+                                onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT },
+                                onOpenFavoriteMagnet = { fav ->
+                                    currentDestination = AppDestination.MAGNETS
+                                    magnetsViewModel.openMagnetFiles(fav.toMagnetStatus())
+                                }
+                            )
+                            AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
+                        }
                     }
                 }
             }

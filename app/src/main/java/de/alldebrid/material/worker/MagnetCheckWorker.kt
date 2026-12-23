@@ -60,7 +60,7 @@ class MagnetCheckWorker(
             }
         }
 
-        val updatedIds = (knownReadyIds + readyMagnets.map { it.id.toString() }).takeLast(200).toSet()
+        val updatedIds = (knownReadyIds + readyMagnets.map { it.id.toString() }).toList().takeLast(200).toSet()
         app.container.settingsRepository.saveNotifiedMagnetIds(updatedIds)
         return Result.success()
     }

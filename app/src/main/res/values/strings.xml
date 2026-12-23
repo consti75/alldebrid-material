@@ -101,4 +101,28 @@
     <string name="notification_channel_magnets_name">Finished Magnets</string>
     <string name="notification_channel_magnets_desc">Alerts when a magnet or torrent finishes downloading on AllDebrid</string>
     <string name="notification_magnet_ready_title">Magnet ready</string>
+    <!-- Unlock Screen -->
+    <string name="action_clear">Clear</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_save_link">Save link</string>
+    <string name="unlock_clipboard_detected">Link detected in clipboard</string>
+    <string name="unlock_paste_and_unlock">Paste &amp; Unlock</string>
+    <string name="unlock_input_label">Links (one per line for batch)</string>
+    <string name="unlock_input_placeholder">https://…</string>
+    <string name="unlock_password_optional">Optional password</string>
+    <string name="unlock_password_label">Link password</string>
+    <string name="unlock_batch_progress">Unlocking %1$d of %2$d…</string>
+    <string name="unlock_action_button">Unlock</string>
+    <string name="unlock_check_info">Check Info</string>
+    <string name="unlock_resolve_redirector">Redirector</string>
+    <string name="unlock_info_results_title">Link info (%1$d)</string>
+    <string name="unlock_all_valid">Unlock valid (%1$d)</string>
+    <string name="unlock_results_title">Unlocked (%1$d)</string>
+    <string name="unlock_copy_all">Copy all</string>
+    <string name="unlock_empty_title">Ready to unlock</string>
+    <string name="unlock_empty_subtitle">Paste one or more hoster, streaming, or redirector links above to generate direct download &amp; stream URLs.</string>
+    <string name="unlock_delayed_waiting">Generating delayed link…</string>
+    <string name="unlock_delayed_waiting_eta">Generating link • ~%1$ds left</string>
+    <string name="unlock_choose_quality">Choose quality (%1$d)</string>
+    <string name="unlock_select_stream_title">Select stream quality</string>
 </resources>

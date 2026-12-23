@@ -101,4 +101,28 @@
     <string name="notification_channel_magnets_name">Fertige Magnets</string>
     <string name="notification_channel_magnets_desc">Benachrichtigungen, sobald ein Magnet oder Torrent auf AllDebrid fertig ist</string>
     <string name="notification_magnet_ready_title">Magnet fertig</string>
+    <!-- Unlock Screen -->
+    <string name="action_clear">Leeren</string>
+    <string name="action_paste">Einfügen</string>
+    <string name="action_save_link">Link speichern</string>
+    <string name="unlock_clipboard_detected">Link in der Zwischenablage erkannt</string>
+    <string name="unlock_paste_and_unlock">Einfügen &amp; Entsperren</string>
+    <string name="unlock_input_label">Links (zeilenweise für Batch)</string>
+    <string name="unlock_input_placeholder">https://…</string>
+    <string name="unlock_password_optional">Optionales Passwort</string>
+    <string name="unlock_password_label">Link-Passwort</string>
+    <string name="unlock_batch_progress">Entsperre %1$d von %2$d…</string>
+    <string name="unlock_action_button">Entsperren</string>
+    <string name="unlock_check_info">Info prüfen</string>
+    <string name="unlock_resolve_redirector">Redirector</string>
+    <string name="unlock_info_results_title">Link-Infos (%1$d)</string>
+    <string name="unlock_all_valid">Gültige entsperren (%1$d)</string>
+    <string name="unlock_results_title">Entsperrt (%1$d)</string>
+    <string name="unlock_copy_all">Alle kopieren</string>
+    <string name="unlock_empty_title">Bereit zum Entsperren</string>
+    <string name="unlock_empty_subtitle">Füge oben einen oder mehrere Hoster-, Streaming- oder Redirector-Links ein, um direkte Download- &amp; Stream-URLs zu erzeugen.</string>
+    <string name="unlock_delayed_waiting">Verzögerter Link wird erzeugt…</string>
+    <string name="unlock_delayed_waiting_eta">Link wird erzeugt • ca. %1$ds verbleibend</string>
+    <string name="unlock_choose_quality">Qualität wählen (%1$d)</string>
+    <string name="unlock_select_stream_title">Stream-Qualität wählen</string>
 </resources>

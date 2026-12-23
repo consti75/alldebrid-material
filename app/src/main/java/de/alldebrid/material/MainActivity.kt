@@ -39,6 +39,8 @@ import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.ui.account.AccountScreen
 import de.alldebrid.material.ui.account.AccountViewModel
 import de.alldebrid.material.ui.components.EmptyStateCard
+import de.alldebrid.material.ui.magnets.MagnetsScreen
+import de.alldebrid.material.ui.magnets.MagnetsViewModel
 import de.alldebrid.material.ui.theme.AllDebridMaterialTheme
 import de.alldebrid.material.ui.unlock.UnlockScreen
 import de.alldebrid.material.ui.unlock.UnlockViewModel
@@ -107,6 +109,9 @@ private fun AllDebridApp(container: AppContainer) {
     val unlockViewModel: UnlockViewModel = viewModel(
         factory = UnlockViewModel.Factory(container.repository, container.settingsRepository)
     )
+    val magnetsViewModel: MagnetsViewModel = viewModel(
+        factory = MagnetsViewModel.Factory(container.repository, container.settingsRepository)
+    )
 
     LaunchedEffect(Unit) {
         if (container.repository.isLoggedIn) {
@@ -149,6 +154,10 @@ private fun AllDebridApp(container: AppContainer) {
             when (currentDestination) {
                 AppDestination.UNLOCK -> UnlockScreen(
                     viewModel = unlockViewModel,
+                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                )
+                AppDestination.MAGNETS -> MagnetsScreen(
+                    viewModel = magnetsViewModel,
                     onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
                 )
                 AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)

@@ -125,4 +125,27 @@
     <string name="unlock_delayed_waiting_eta">Link wird erzeugt • ca. %1$ds verbleibend</string>
     <string name="unlock_choose_quality">Qualität wählen (%1$d)</string>
     <string name="unlock_select_stream_title">Stream-Qualität wählen</string>
+
+    <!-- Magnets Screen -->
+    <string name="action_delete">Löschen</string>
+    <string name="filter_all">Alle</string>
+    <string name="link_saved_toast">Im Account gespeichert: %1$s</string>
+    <string name="magnets_add_magnet">Magnet hinzufügen</string>
+    <string name="magnets_upload_torrent">.torrent-Datei</string>
+    <string name="magnets_search_placeholder">Magnets durchsuchen…</string>
+    <string name="magnets_filter_active">Aktiv</string>
+    <string name="magnets_filter_ready">Fertig</string>
+    <string name="magnets_filter_error">Fehler</string>
+    <string name="magnets_empty_title">Keine Magnets gefunden</string>
+    <string name="magnets_empty_subtitle">Füge einen Magnet-Link hinzu oder lade eine .torrent-Datei hoch, um sie über AllDebrid zu laden.</string>
+    <string name="magnets_seeders">%1$d Seeder</string>
+    <string name="magnets_open_files">Dateien</string>
+    <string name="magnets_restart">Neu starten</string>
+    <string name="magnets_add_dialog_title">Magnet / Hash hinzufügen</string>
+    <string name="magnets_add_input_label">Magnet-Links oder Hashes (zeilenweise)</string>
+    <string name="magnets_add_confirm">Hochladen</string>
+    <string name="magnets_delete_confirm_title">Magnet löschen?</string>
+    <string name="magnets_files_summary">%1$d Dateien • %2$s</string>
+    <string name="magnets_no_files">Noch keine Dateien für diesen Magnet verfügbar.</string>
+    <string name="magnets_torrent_read_error">Die .torrent-Datei konnte nicht gelesen werden</string>
 </resources>

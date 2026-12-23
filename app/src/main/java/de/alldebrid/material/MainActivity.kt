@@ -42,6 +42,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.ui.account.AccountScreen
 import de.alldebrid.material.ui.account.AccountViewModel
+import de.alldebrid.material.ui.components.UpdateHost
 import de.alldebrid.material.ui.history.HistoryScreen
 import de.alldebrid.material.ui.history.HistoryViewModel
 import de.alldebrid.material.ui.hosts.HostsScreen
@@ -111,6 +112,10 @@ class MainActivity : ComponentActivity() {
                     container = container,
                     incomingIntent = pendingIntentState,
                     onIntentConsumed = { pendingIntentState = null }
+                )
+                UpdateHost(
+                    autoCheck = settings.autoUpdateCheck,
+                    includePrereleases = settings.includePrereleases
                 )
             }
         }

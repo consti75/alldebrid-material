@@ -217,4 +217,29 @@
     <string name="video_forward10">10 Sekunden vor</string>
     <string name="video_brightness">Helligkeit</string>
     <string name="video_volume">Lautstärke</string>
+
+    <!-- In-App Updater -->
+    <string name="settings_update_check_now">App-Updates</string>
+    <string name="settings_update_check_button">Prüfen</string>
+    <string name="settings_auto_update">Automatisch nach Updates suchen</string>
+    <string name="settings_auto_update_desc">Einmal täglich beim App-Start auf GitHub prüfen</string>
+    <string name="settings_include_prereleases">Pre-Releases einschließen</string>
+    <string name="settings_include_prereleases_desc">Auch Beta- und Pre-Release-Versionen anbieten</string>
+    <string name="update_checking">Suche nach Updates…</string>
+    <string name="update_none">App ist auf dem neuesten Stand</string>
+    <string name="update_installed">Installiert: v%1$s</string>
+    <string name="update_available">Update verfügbar: v%1$s</string>
+    <string name="update_news">Neu in v%1$s</string>
+    <string name="update_loading">Lade v%1$s herunter…</string>
+    <string name="update_ready">Update bereit zur Installation</string>
+    <string name="update_ready_text">Die geprüfte APK wurde heruntergeladen. Tippe auf Installieren, um die App zu aktualisieren.</string>
+    <string name="update_permission">Erlaube in den Android-Einstellungen das Installieren aus dieser Quelle und kehre dann hierher zurück.</string>
+    <string name="update_check_failed">Update-Prüfung fehlgeschlagen</string>
+    <string name="update_load_failed">Download fehlgeschlagen</string>
+    <string name="update_failed_text">GitHub Releases konnte nicht erreicht werden. Stelle sicher, dass das Repository öffentlich ist, oder öffne die Releases-Seite manuell.</string>
+    <string name="update_now">Laden &amp; Installieren</string>
+    <string name="update_install">Installieren</string>
+    <string name="update_skip">Überspringen</string>
+    <string name="update_later">Später</string>
+    <string name="update_page">GitHub öffnen</string>
 </resources>

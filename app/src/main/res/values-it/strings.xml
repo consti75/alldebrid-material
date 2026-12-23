@@ -218,4 +218,29 @@
     <string name="video_forward10">Avanti 10 secondi</string>
     <string name="video_brightness">Luminosità</string>
     <string name="video_volume">Volume</string>
+
+    <!-- In-App Updater -->
+    <string name="settings_update_check_now">Aggiornamenti app</string>
+    <string name="settings_update_check_button">Controlla</string>
+    <string name="settings_auto_update">Controllo automatico</string>
+    <string name="settings_auto_update_desc">Controlla GitHub Releases una volta al giorno all\'avvio</string>
+    <string name="settings_include_prereleases">Includi pre-release</string>
+    <string name="settings_include_prereleases_desc">Proponi anche versioni beta e pre-release</string>
+    <string name="update_checking">Ricerca aggiornamenti…</string>
+    <string name="update_none">L\'app è aggiornata</string>
+    <string name="update_installed">Installata: v%1$s</string>
+    <string name="update_available">Aggiornamento disponibile: v%1$s</string>
+    <string name="update_news">Novità in v%1$s</string>
+    <string name="update_loading">Download di v%1$s…</string>
+    <string name="update_ready">Pronto per l\'installazione</string>
+    <string name="update_ready_text">L\'APK verificato è stato scaricato. Tocca Installa per aggiornare l\'app.</string>
+    <string name="update_permission">Consenti l\'installazione da AllDebrid M3 nelle impostazioni di Android, poi torna qui per continuare.</string>
+    <string name="update_check_failed">Controllo aggiornamenti non riuscito</string>
+    <string name="update_load_failed">Download non riuscito</string>
+    <string name="update_failed_text">Impossibile raggiungere GitHub Releases. Assicurati che il repository sia pubblico o apri la pagina manualmente.</string>
+    <string name="update_now">Scarica e Installa</string>
+    <string name="update_install">Installa</string>
+    <string name="update_skip">Salta</string>
+    <string name="update_later">Più tardi</string>
+    <string name="update_page">Apri GitHub</string>
 </resources>

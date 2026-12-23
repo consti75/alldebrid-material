@@ -218,4 +218,29 @@
     <string name="video_forward10">Avanzar 10 s</string>
     <string name="video_brightness">Brillo</string>
     <string name="video_volume">Volumen</string>
+
+    <!-- In-App Updater -->
+    <string name="settings_update_check_now">Actualizaciones de la app</string>
+    <string name="settings_update_check_button">Buscar</string>
+    <string name="settings_auto_update">Búsqueda automática</string>
+    <string name="settings_auto_update_desc">Comprobar GitHub Releases una vez al día al iniciar</string>
+    <string name="settings_include_prereleases">Incluir versiones previas</string>
+    <string name="settings_include_prereleases_desc">Ofrecer también versiones beta y pre-release</string>
+    <string name="update_checking">Buscando actualizaciones…</string>
+    <string name="update_none">La app está actualizada</string>
+    <string name="update_installed">Instalada: v%1$s</string>
+    <string name="update_available">Actualización disponible: v%1$s</string>
+    <string name="update_news">Novedades en v%1$s</string>
+    <string name="update_loading">Descargando v%1$s…</string>
+    <string name="update_ready">Lista para instalar</string>
+    <string name="update_ready_text">El APK verificado se ha descargado. Toca Instalar para actualizar la app.</string>
+    <string name="update_permission">Permite instalar apps desde AllDebrid M3 en los ajustes de Android y vuelve aquí para continuar.</string>
+    <string name="update_check_failed">Error al buscar actualizaciones</string>
+    <string name="update_load_failed">Error en la descarga</string>
+    <string name="update_failed_text">No se pudo acceder a GitHub Releases. Asegúrate de que el repositorio sea público o abre la página manualmente.</string>
+    <string name="update_now">Descargar e Instalar</string>
+    <string name="update_install">Instalar</string>
+    <string name="update_skip">Omitir</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_page">Abrir GitHub</string>
 </resources>

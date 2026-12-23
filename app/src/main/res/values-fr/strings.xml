@@ -218,4 +218,29 @@
     <string name="video_forward10">Avancer de 10 s</string>
     <string name="video_brightness">Luminosité</string>
     <string name="video_volume">Volume</string>
+
+    <!-- In-App Updater -->
+    <string name="settings_update_check_now">Mises à jour de l\'app</string>
+    <string name="settings_update_check_button">Vérifier</string>
+    <string name="settings_auto_update">Vérification automatique</string>
+    <string name="settings_auto_update_desc">Vérifier GitHub Releases une fois par jour au démarrage</string>
+    <string name="settings_include_prereleases">Inclure les pré-versions</string>
+    <string name="settings_include_prereleases_desc">Proposer aussi les versions bêta et pre-release</string>
+    <string name="update_checking">Recherche de mises à jour…</string>
+    <string name="update_none">L\'application est à jour</string>
+    <string name="update_installed">Installée : v%1$s</string>
+    <string name="update_available">Mise à jour disponible : v%1$s</string>
+    <string name="update_news">Nouveautés de v%1$s</string>
+    <string name="update_loading">Téléchargement de v%1$s…</string>
+    <string name="update_ready">Prêt à installer</string>
+    <string name="update_ready_text">L\'APK vérifiée est téléchargée. Appuyez sur Installer pour mettre à jour.</string>
+    <string name="update_permission">Autorisez l\'installation depuis AllDebrid M3 dans les paramètres Android, puis revenez ici.</string>
+    <string name="update_check_failed">Échec de la vérification</string>
+    <string name="update_load_failed">Échec du téléchargement</string>
+    <string name="update_failed_text">Impossible de joindre GitHub Releases. Vérifiez que le dépôt est public ou ouvrez la page manuellement.</string>
+    <string name="update_now">Télécharger &amp; Installer</string>
+    <string name="update_install">Installer</string>
+    <string name="update_skip">Ignorer</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_page">Ouvrir GitHub</string>
 </resources>

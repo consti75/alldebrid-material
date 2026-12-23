@@ -39,7 +39,9 @@ data class AppSettings(
     val playerPreference: PlayerPreference = PlayerPreference.INTERNAL_MEDIA3,
     val downloaderPreference: DownloaderPreference = DownloaderPreference.SYSTEM_DOWNLOAD_MANAGER,
     val clipboardDetection: Boolean = true,
-    val magnetNotifications: Boolean = false
+    val magnetNotifications: Boolean = false,
+    val autoUpdateCheck: Boolean = true,
+    val includePrereleases: Boolean = de.alldebrid.material.BuildConfig.VERSION_NAME.contains("-")
 )
 
 class SettingsRepository(private val context: Context) {
@@ -54,7 +56,10 @@ class SettingsRepository(private val context: Context) {
             downloaderPreference = prefs[KEY_DOWNLOADER]?.let { runCatching { DownloaderPreference.valueOf(it) }.getOrNull() }
                 ?: DownloaderPreference.SYSTEM_DOWNLOAD_MANAGER,
             clipboardDetection = prefs[KEY_CLIPBOARD_DETECTION] ?: true,
-            magnetNotifications = prefs[KEY_MAGNET_NOTIFICATIONS] ?: false
+            magnetNotifications = prefs[KEY_MAGNET_NOTIFICATIONS] ?: false,
+            autoUpdateCheck = prefs[KEY_AUTO_UPDATE_CHECK] ?: true,
+            includePrereleases = prefs[KEY_INCLUDE_PRERELEASES]
+                ?: de.alldebrid.material.BuildConfig.VERSION_NAME.contains("-")
         )
     }
 
@@ -84,6 +89,14 @@ class SettingsRepository(private val context: Context) {
         context.settingsDataStore.edit { it[KEY_MAGNET_NOTIFICATIONS] = enabled }
     }
 
+    suspend fun setAutoUpdateCheck(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_AUTO_UPDATE_CHECK] = enabled }
+    }
+
+    suspend fun setIncludePrereleases(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_INCLUDE_PRERELEASES] = enabled }
+    }
+
     suspend fun getNotifiedMagnetIds(): Set<String> {
         return context.settingsDataStore.data.first()[KEY_NOTIFIED_MAGNET_IDS] ?: emptySet()
     }
@@ -99,6 +112,8 @@ class SettingsRepository(private val context: Context) {
         private val KEY_DOWNLOADER = stringPreferencesKey("downloader_preference")
         private val KEY_CLIPBOARD_DETECTION = booleanPreferencesKey("clipboard_detection")
         private val KEY_MAGNET_NOTIFICATIONS = booleanPreferencesKey("magnet_notifications")
+        private val KEY_AUTO_UPDATE_CHECK = booleanPreferencesKey("auto_update_check")
+        private val KEY_INCLUDE_PRERELEASES = booleanPreferencesKey("include_prereleases")
         private val KEY_NOTIFIED_MAGNET_IDS = stringSetPreferencesKey("notified_magnet_ids")
     }
 }

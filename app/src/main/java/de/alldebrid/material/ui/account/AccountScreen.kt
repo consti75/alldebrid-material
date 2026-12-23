@@ -39,7 +39,9 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PlayCircleOutline
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Stars
+import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -89,6 +91,7 @@ import de.alldebrid.material.data.model.UserInfo
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.ErrorBanner
 import de.alldebrid.material.ui.components.StatusPill
+import de.alldebrid.material.updater.AppUpdater
 import de.alldebrid.material.util.Formatters
 import de.alldebrid.material.util.MediaActions
 import de.alldebrid.material.worker.MagnetCheckWorker
@@ -244,6 +247,17 @@ fun AccountScreen(
                             context.startActivity(intent)
                         }
                     }
+                }
+            )
+        }
+
+        item(key = "settings_updates") {
+            UpdateSettingsCard(
+                settings = settings,
+                onAutoUpdateChange = viewModel::setAutoUpdateCheck,
+                onIncludePrereleasesChange = viewModel::setIncludePrereleases,
+                onCheckNow = {
+                    AppUpdater.get(context).checkNow(includePrereleases = settings.includePrereleases)
                 }
             )
         }
@@ -966,4 +980,68 @@ fun downloaderLabel(pref: DownloaderPreference): String = when (pref) {
     DownloaderPreference.EXTERNAL_CHOOSER -> stringResource(R.string.downloader_external_chooser)
     DownloaderPreference.IDM -> "1DM / 1DM+"
     DownloaderPreference.ADM -> "ADM"
+}
+
+@Composable
+private fun UpdateSettingsCard(
+    settings: AppSettings,
+    onAutoUpdateChange: (Boolean) -> Unit,
+    onIncludePrereleasesChange: (Boolean) -> Unit,
+    onCheckNow: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Column(modifier = Modifier.padding(vertical = 4.dp)) {
+            ListItem(
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent = {
+                    Icon(
+                        Icons.Rounded.SystemUpdate,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                },
+                headlineContent = { Text(stringResource(R.string.settings_update_check_now)) },
+                supportingContent = {
+                    Text(stringResource(R.string.update_installed, BuildConfig.VERSION_NAME))
+                },
+                trailingContent = {
+                    FilledTonalButton(onClick = onCheckNow) {
+                        Text(stringResource(R.string.settings_update_check_button))
+                    }
+                },
+                modifier = Modifier.clickable(onClick = onCheckNow)
+            )
+            HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+            ListItem(
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent = { Icon(Icons.Rounded.Refresh, contentDescription = null) },
+                headlineContent = { Text(stringResource(R.string.settings_auto_update)) },
+                supportingContent = { Text(stringResource(R.string.settings_auto_update_desc)) },
+                trailingContent = {
+                    Switch(
+                        checked = settings.autoUpdateCheck,
+                        onCheckedChange = onAutoUpdateChange
+                    )
+                }
+            )
+            HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
+            ListItem(
+                colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent = { Icon(Icons.Rounded.Science, contentDescription = null) },
+                headlineContent = { Text(stringResource(R.string.settings_include_prereleases)) },
+                supportingContent = { Text(stringResource(R.string.settings_include_prereleases_desc)) },
+                trailingContent = {
+                    Switch(
+                        checked = settings.includePrereleases,
+                        onCheckedChange = onIncludePrereleasesChange
+                    )
+                }
+            )
+        }
+    }
 }

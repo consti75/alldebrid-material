@@ -280,6 +280,14 @@ class AccountViewModel(
         viewModelScope.launch { settingsRepository.setMagnetNotifications(enabled) }
     }
 
+    fun setAutoUpdateCheck(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setAutoUpdateCheck(enabled) }
+    }
+
+    fun setIncludePrereleases(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setIncludePrereleases(enabled) }
+    }
+
     override fun onCleared() {
         super.onCleared()
         pinPollingJob?.cancel()

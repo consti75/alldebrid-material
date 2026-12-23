@@ -179,4 +179,42 @@
     <string name="history_recent_empty_title">Kein Verlauf vorhanden</string>
     <string name="history_recent_empty_subtitle">AllDebrid deaktiviert das Verlaufs-Logging standardmäßig. Aktiviere es in deinen AllDebrid Account-Einstellungen, um Links der letzten 3 Tage hier zu sehen.</string>
     <string name="history_open_account_settings">AllDebrid-Einstellungen öffnen</string>
+
+    <!-- Magnets Folder Navigation -->
+    <string name="magnets_folder_root">Start</string>
+    <string name="magnets_files_search_placeholder">Dateien in diesem Magnet suchen…</string>
+    <string name="magnets_files_search_empty">Keine passenden Dateien gefunden.</string>
+
+    <!-- Video Player (Fichier M3 style) -->
+    <string name="player_play">Wiedergeben</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_retry">Erneut versuchen</string>
+    <string name="player_more">Optionen</string>
+    <string name="player_off">Aus</string>
+    <string name="player_no_tracks">Keine Spuren verfügbar</string>
+    <string name="player_error_generic">Wiedergabefehler</string>
+    <string name="player_speed">Geschwindigkeit</string>
+    <string name="player_sleep">Sleep-Timer</string>
+    <string name="player_sleep_end">Ende des Videos</string>
+    <string name="player_n_minutes">%1$d Min.</string>
+    <string name="player_loop">A–B-Schleife</string>
+    <string name="player_loop_start">Startpunkt A setzen</string>
+    <string name="player_loop_end">Endpunkt B setzen</string>
+    <string name="player_skip_silence">Stille überspringen</string>
+    <string name="player_skip_silence_sub">Stille Pausen automatisch verkürzen</string>
+    <string name="video_fit">Einpassen</string>
+    <string name="video_zoom">Zoomen</string>
+    <string name="video_stretch">Strecken</string>
+    <string name="video_pip">Bild-in-Bild</string>
+    <string name="video_lock">Bildschirm sperren</string>
+    <string name="video_unlock">Bildschirm entsperren</string>
+    <string name="video_tracks">Tonspur &amp; Untertitel</string>
+    <string name="video_subtitles">Untertitel</string>
+    <string name="video_audio">Tonspur</string>
+    <string name="video_size">Seitenverhältnis</string>
+    <string name="video_rotate">Bildschirm drehen</string>
+    <string name="video_back10">10 Sekunden zurück</string>
+    <string name="video_forward10">10 Sekunden vor</string>
+    <string name="video_brightness">Helligkeit</string>
+    <string name="video_volume">Lautstärke</string>
 </resources>

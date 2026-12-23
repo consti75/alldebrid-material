@@ -180,4 +180,42 @@
     <string name="history_recent_empty_title">Aucun historique récent</string>
     <string name="history_recent_empty_subtitle">AllDebrid désactive l\'historique par défaut. Activez-le dans les paramètres de votre compte AllDebrid pour afficher vos liens des 3 derniers jours.</string>
     <string name="history_open_account_settings">Ouvrir les paramètres AllDebrid</string>
+
+    <!-- Magnets Folder Navigation -->
+    <string name="magnets_folder_root">Racine</string>
+    <string name="magnets_files_search_placeholder">Rechercher dans ce magnet…</string>
+    <string name="magnets_files_search_empty">Aucun fichier correspondant.</string>
+
+    <!-- Video Player (Fichier M3 style) -->
+    <string name="player_play">Lecture</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_retry">Réessayer</string>
+    <string name="player_more">Options</string>
+    <string name="player_off">Désactivé</string>
+    <string name="player_no_tracks">Aucune piste disponible</string>
+    <string name="player_error_generic">Erreur de lecture</string>
+    <string name="player_speed">Vitesse de lecture</string>
+    <string name="player_sleep">Minuterie</string>
+    <string name="player_sleep_end">Fin de la vidéo</string>
+    <string name="player_n_minutes">%1$d min</string>
+    <string name="player_loop">Boucle A–B</string>
+    <string name="player_loop_start">Définir le point A</string>
+    <string name="player_loop_end">Définir le point B</string>
+    <string name="player_skip_silence">Ignorer les silences</string>
+    <string name="player_skip_silence_sub">Accélérer automatiquement les pauses silencieuses</string>
+    <string name="video_fit">Ajuster</string>
+    <string name="video_zoom">Zoom</string>
+    <string name="video_stretch">Étirer</string>
+    <string name="video_pip">Image dans l\'image</string>
+    <string name="video_lock">Verrouiller l\'écran</string>
+    <string name="video_unlock">Déverrouiller l\'écran</string>
+    <string name="video_tracks">Audio &amp; Sous-titres</string>
+    <string name="video_subtitles">Sous-titres</string>
+    <string name="video_audio">Piste audio</string>
+    <string name="video_size">Format d\'image</string>
+    <string name="video_rotate">Pivoter l\'écran</string>
+    <string name="video_back10">Reculer de 10 s</string>
+    <string name="video_forward10">Avancer de 10 s</string>
+    <string name="video_brightness">Luminosité</string>
+    <string name="video_volume">Volume</string>
 </resources>

@@ -25,5 +25,7 @@
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
 
-# Media3 / ExoPlayer
+# Media3 / ExoPlayer & NextLib FFmpeg JNI
 -dontwarn androidx.media3.**
+-keep class io.github.anilbeesetti.nextlib.** { *; }
+-dontwarn io.github.anilbeesetti.nextlib.**

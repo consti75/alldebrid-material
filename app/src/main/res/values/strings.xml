@@ -179,4 +179,42 @@
     <string name="history_recent_empty_title">No recent history</string>
     <string name="history_recent_empty_subtitle">AllDebrid disables recent link logging by default. Enable it in your AllDebrid account settings to see links from the last 3 days here.</string>
     <string name="history_open_account_settings">Open AllDebrid settings</string>
+
+    <!-- Magnets Folder Navigation -->
+    <string name="magnets_folder_root">Root</string>
+    <string name="magnets_files_search_placeholder">Search files in this magnet…</string>
+    <string name="magnets_files_search_empty">No matching files found.</string>
+
+    <!-- Video Player (Fichier M3 style) -->
+    <string name="player_play">Play</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_retry">Retry</string>
+    <string name="player_more">Options</string>
+    <string name="player_off">Off</string>
+    <string name="player_no_tracks">No tracks available</string>
+    <string name="player_error_generic">Playback error</string>
+    <string name="player_speed">Playback speed</string>
+    <string name="player_sleep">Sleep timer</string>
+    <string name="player_sleep_end">End of video</string>
+    <string name="player_n_minutes">%1$d min</string>
+    <string name="player_loop">A–B Loop</string>
+    <string name="player_loop_start">Set point A</string>
+    <string name="player_loop_end">Set point B</string>
+    <string name="player_skip_silence">Skip silence</string>
+    <string name="player_skip_silence_sub">Automatically skip silent pauses</string>
+    <string name="video_fit">Fit</string>
+    <string name="video_zoom">Zoom</string>
+    <string name="video_stretch">Stretch</string>
+    <string name="video_pip">Picture-in-Picture</string>
+    <string name="video_lock">Lock screen</string>
+    <string name="video_unlock">Unlock screen</string>
+    <string name="video_tracks">Audio &amp; Subtitles</string>
+    <string name="video_subtitles">Subtitles</string>
+    <string name="video_audio">Audio track</string>
+    <string name="video_size">Aspect ratio</string>
+    <string name="video_rotate">Rotate screen</string>
+    <string name="video_back10">Back 10 seconds</string>
+    <string name="video_forward10">Forward 10 seconds</string>
+    <string name="video_brightness">Brightness</string>
+    <string name="video_volume">Volume</string>
 </resources>

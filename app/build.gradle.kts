@@ -13,8 +13,11 @@ android {
         applicationId = "de.alldebrid.material"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.0.0-pre.1"
+        versionCode = 7
+        versionName = "1.0.0-pre.2"
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     val keystorePath = System.getenv("KEYSTORE_PATH")
@@ -70,6 +73,9 @@ android {
     }
 
     packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
@@ -103,10 +109,11 @@ dependencies {
     // WorkManager for background magnet completion notifications
     implementation("androidx.work:work-runtime-ktx:2.10.0")
 
-    // Media3 / ExoPlayer for built-in video & audio streaming
-    implementation("androidx.media3:media3-exoplayer:1.5.1")
-    implementation("androidx.media3:media3-ui:1.5.1")
-    implementation("androidx.media3:media3-common:1.5.1")
+    // Media3 / ExoPlayer + NextLib FFmpeg decoders (AC3, E-AC3, DTS, TrueHD, etc.)
+    implementation("androidx.media3:media3-exoplayer:1.7.1")
+    implementation("androidx.media3:media3-ui:1.7.1")
+    implementation("androidx.media3:media3-common:1.7.1")
+    implementation("io.github.anilbeesetti:nextlib-media3ext:1.7.1-0.9.0")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

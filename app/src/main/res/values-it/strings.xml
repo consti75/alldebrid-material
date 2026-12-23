@@ -180,4 +180,42 @@
     <string name="history_recent_empty_title">Nessuna cronologia recente</string>
     <string name="history_recent_empty_subtitle">AllDebrid disattiva la cronologia per impostazione predefinita. Attivala nelle impostazioni del tuo account AllDebrid per vedere qui i link degli ultimi 3 giorni.</string>
     <string name="history_open_account_settings">Apri impostazioni AllDebrid</string>
+
+    <!-- Magnets Folder Navigation -->
+    <string name="magnets_folder_root">Radice</string>
+    <string name="magnets_files_search_placeholder">Cerca file in questo magnet…</string>
+    <string name="magnets_files_search_empty">Nessun file corrispondente.</string>
+
+    <!-- Video Player (Fichier M3 style) -->
+    <string name="player_play">Riproduci</string>
+    <string name="player_pause">Pausa</string>
+    <string name="player_retry">Riprova</string>
+    <string name="player_more">Opzioni</string>
+    <string name="player_off">Disattivato</string>
+    <string name="player_no_tracks">Nessuna traccia disponibile</string>
+    <string name="player_error_generic">Errore di riproduzione</string>
+    <string name="player_speed">Velocità</string>
+    <string name="player_sleep">Timer spegnimento</string>
+    <string name="player_sleep_end">Fine del video</string>
+    <string name="player_n_minutes">%1$d min</string>
+    <string name="player_loop">Loop A–B</string>
+    <string name="player_loop_start">Imposta punto A</string>
+    <string name="player_loop_end">Imposta punto B</string>
+    <string name="player_skip_silence">Salta silenzi</string>
+    <string name="player_skip_silence_sub">Salta automaticamente le pause silenziose</string>
+    <string name="video_fit">Adatta</string>
+    <string name="video_zoom">Zoom</string>
+    <string name="video_stretch">Estendi</string>
+    <string name="video_pip">Picture-in-Picture</string>
+    <string name="video_lock">Blocca schermo</string>
+    <string name="video_unlock">Sblocca schermo</string>
+    <string name="video_tracks">Audio e sottotitoli</string>
+    <string name="video_subtitles">Sottotitoli</string>
+    <string name="video_audio">Traccia audio</string>
+    <string name="video_size">Proporzioni</string>
+    <string name="video_rotate">Ruota schermo</string>
+    <string name="video_back10">Indietro 10 secondi</string>
+    <string name="video_forward10">Avanti 10 secondi</string>
+    <string name="video_brightness">Luminosità</string>
+    <string name="video_volume">Volume</string>
 </resources>

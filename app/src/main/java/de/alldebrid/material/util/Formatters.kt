@@ -77,4 +77,48 @@ object Formatters {
         val cleaned = name.replace(Regex("""[\\/:*?"<>|]"""), "_").trim()
         return cleaned.ifEmpty { "alldebrid_download" }
     }
+
+    /** Natural alphanumeric comparator so "Season 2" sorts before "Season 10" and "S01E02" before "S01E10". */
+    val naturalOrderComparator: Comparator<String> = Comparator { a, b ->
+        var ia = 0
+        var ib = 0
+        while (ia < a.length && ib < b.length) {
+            val ca = a[ia]
+            val cb = b[ib]
+            if (ca.isDigit() && cb.isDigit()) {
+                var na = ia
+                while (na < a.length && a[na].isDigit()) na++
+                var nb = ib
+                while (nb < b.length && b[nb].isDigit()) nb++
+                val segA = a.substring(ia, na).trimStart('0')
+                val segB = b.substring(ib, nb).trimStart('0')
+                if (segA.length != segB.length) return@Comparator segA.length.compareTo(segB.length)
+                val cmp = segA.compareTo(segB)
+                if (cmp != 0) return@Comparator cmp
+                // Tie-break on leading zero count
+                if ((na - ia) != (nb - ib)) return@Comparator (na - ia).compareTo(nb - ib)
+                ia = na
+                ib = nb
+            } else {
+                val cmp = ca.lowercaseChar().compareTo(cb.lowercaseChar())
+                if (cmp != 0) return@Comparator cmp
+                ia++
+                ib++
+            }
+        }
+        a.length.compareTo(b.length)
+    }
+
+    fun formatDuration(ms: Long): String {
+        if (ms <= 0L) return "0:00"
+        val totalSeconds = ms / 1000L
+        val hours = totalSeconds / 3600L
+        val minutes = (totalSeconds % 3600L) / 60L
+        val seconds = totalSeconds % 60L
+        return if (hours > 0L) {
+            String.format(Locale.getDefault(), "%d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
+        }
+    }
 }

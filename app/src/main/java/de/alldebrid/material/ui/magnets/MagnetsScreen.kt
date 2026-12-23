@@ -5,6 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -25,8 +26,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.InsertDriveFile
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AudioFile
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.CloudDownload
@@ -36,11 +40,14 @@ import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.FolderOpen
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -512,7 +519,39 @@ private fun MagnetFilesBottomSheet(
     onDismiss: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val flattenedFiles = remember(nodes) { nodes.flatMap { it.flattenFiles() } }
+
+    // Unwrap a single top-level wrapper folder (e.g. "South Park" -> directly show "Season 01", "Season 02", ...)
+    val rootNodes = remember(nodes) {
+        if (nodes.size == 1 && nodes[0].isFolder) nodes[0].children else nodes
+    }
+    val totalFilesCount = remember(nodes) { nodes.sumOf { it.totalFilesCount() } }
+    val allFlattenedFiles = remember(nodes) {
+        nodes.flatMap { it.flattenFiles() }
+            .sortedWith { a, b -> Formatters.naturalOrderComparator.compare(a.path, b.path) }
+    }
+
+    var folderStack by remember(magnet.id, rootNodes) { mutableStateOf<List<MagnetFileNode>>(emptyList()) }
+    var searchQuery by remember(magnet.id) { mutableStateOf("") }
+
+    val currentNodes = remember(rootNodes, folderStack) {
+        val raw = folderStack.lastOrNull()?.children ?: rootNodes
+        raw.sortedWith(
+            compareByDescending<MagnetFileNode> { it.isFolder }
+                .thenComparator { a, b -> Formatters.naturalOrderComparator.compare(a.name, b.name) }
+        )
+    }
+
+    val searchResults = remember(allFlattenedFiles, searchQuery) {
+        val q = searchQuery.trim()
+        if (q.isEmpty()) emptyList()
+        else allFlattenedFiles.filter {
+            it.name.contains(q, ignoreCase = true) || it.path.contains(q, ignoreCase = true)
+        }
+    }
+
+    BackHandler(enabled = folderStack.isNotEmpty() && searchQuery.isBlank()) {
+        folderStack = folderStack.dropLast(1)
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -525,21 +564,100 @@ private fun MagnetFilesBottomSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Text(
-                text = magnet.filename.ifBlank { "#${magnet.id}" },
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = stringResource(
-                    R.string.magnets_files_summary,
-                    flattenedFiles.size,
-                    Formatters.formatBytes(magnet.size)
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (folderStack.isNotEmpty() && searchQuery.isBlank()) {
+                    IconButton(
+                        onClick = { folderStack = folderStack.dropLast(1) },
+                        modifier = Modifier.size(36.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = stringResource(R.string.action_back)
+                        )
+                    }
+                }
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = folderStack.lastOrNull()?.name ?: magnet.filename.ifBlank { "#${magnet.id}" },
+                        style = MaterialTheme.typography.titleMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    val currentCount = folderStack.lastOrNull()?.totalFilesCount() ?: totalFilesCount
+                    val currentSize = folderStack.lastOrNull()?.totalSize()?.takeIf { it > 0L } ?: magnet.size
+                    Text(
+                        text = stringResource(
+                            R.string.magnets_files_summary,
+                            currentCount,
+                            Formatters.formatBytes(currentSize)
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            if (!isLoading && totalFilesCount > 5) {
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { searchQuery = it },
+                    placeholder = { Text(stringResource(R.string.magnets_files_search_placeholder)) },
+                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                    trailingIcon = if (searchQuery.isNotEmpty()) {
+                        {
+                            IconButton(onClick = { searchQuery = "" }) {
+                                Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.action_clear))
+                            }
+                        }
+                    } else null,
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            if (folderStack.isNotEmpty() && searchQuery.isBlank()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    AssistChip(
+                        onClick = { folderStack = emptyList() },
+                        label = { Text(stringResource(R.string.magnets_folder_root)) },
+                        leadingIcon = {
+                            Icon(
+                                Icons.Rounded.Home,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    )
+                    folderStack.forEachIndexed { idx, folder ->
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        AssistChip(
+                            onClick = { folderStack = folderStack.take(idx + 1) },
+                            label = {
+                                Text(
+                                    text = folder.name,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        )
+                    }
+                }
+            }
 
             if (isLoading) {
                 Box(
@@ -550,111 +668,241 @@ private fun MagnetFilesBottomSheet(
                 ) {
                     CircularProgressIndicator()
                 }
-            } else if (flattenedFiles.isEmpty()) {
+            } else if (totalFilesCount == 0) {
                 Text(
                     text = stringResource(R.string.magnets_no_files),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp)
                 )
+            } else if (searchQuery.isNotBlank()) {
+                if (searchResults.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.magnets_files_search_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 16.dp)
+                    )
+                } else {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        items(items = searchResults, key = { "${it.link}_${it.path}" }) { file ->
+                            MagnetFileCard(
+                                file = file,
+                                showParentPath = true,
+                                isBusy = unlockingLink == file.link,
+                                anyBusy = unlockingLink != null,
+                                onDownload = { onDownload(file) },
+                                onStream = { onStream(file) },
+                                onCopy = { onCopy(file) },
+                                onSave = { onSave(file) }
+                            )
+                        }
+                    }
+                }
             } else {
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    items(items = flattenedFiles, key = { "${it.link}_${it.path}" }) { file ->
-                        val isBusy = unlockingLink == file.link
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                    items(
+                        items = currentNodes,
+                        key = { node ->
+                            if (node.isFolder) "dir_${folderStack.size}_${node.name}"
+                            else "file_${node.link ?: node.name}_${node.size}"
+                        }
+                    ) { node ->
+                        if (node.isFolder) {
+                            MagnetFolderCard(
+                                folder = node,
+                                onClick = { folderStack = folderStack + node }
                             )
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(12.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = if (file.path.contains(" / ")) Icons.Rounded.Folder else Icons.AutoMirrored.Rounded.InsertDriveFile,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = file.name,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        val parentDir = file.path.substringBeforeLast(" / ", "")
-                                        val subtitle = buildString {
-                                            if (file.size > 0L) append(Formatters.formatBytes(file.size))
-                                            if (parentDir.isNotBlank()) {
-                                                if (isNotEmpty()) append(" • ")
-                                                append(parentDir)
-                                            }
-                                        }
-                                        if (subtitle.isNotBlank()) {
-                                            Text(
-                                                text = subtitle,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                    }
-                                    if (isBusy) {
-                                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                                    }
-                                }
-
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    FilledTonalButton(
-                                        onClick = { onDownload(file) },
-                                        enabled = unlockingLink == null,
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                                    ) {
-                                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text(stringResource(R.string.action_download))
-                                    }
-                                    OutlinedButton(
-                                        onClick = { onStream(file) },
-                                        enabled = unlockingLink == null,
-                                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                                    ) {
-                                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
-                                        Spacer(Modifier.width(4.dp))
-                                        Text(stringResource(R.string.action_stream))
-                                    }
-                                    IconButton(
-                                        onClick = { onCopy(file) },
-                                        enabled = unlockingLink == null
-                                    ) {
-                                        Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.action_copy), modifier = Modifier.size(18.dp))
-                                    }
-                                    IconButton(
-                                        onClick = { onSave(file) },
-                                        enabled = unlockingLink == null
-                                    ) {
-                                        Icon(Icons.Rounded.BookmarkAdd, contentDescription = stringResource(R.string.action_save_link), modifier = Modifier.size(18.dp))
-                                    }
-                                }
-                            }
+                        } else if (node.link != null) {
+                            val currentPath = (folderStack.map { it.name } + node.name).joinToString(" / ")
+                            val flatFile = FlattenedMagnetFile(
+                                name = node.name,
+                                path = currentPath,
+                                size = node.size,
+                                link = node.link
+                            )
+                            MagnetFileCard(
+                                file = flatFile,
+                                showParentPath = false,
+                                isBusy = unlockingLink == flatFile.link,
+                                anyBusy = unlockingLink != null,
+                                onDownload = { onDownload(flatFile) },
+                                onStream = { onStream(flatFile) },
+                                onCopy = { onCopy(flatFile) },
+                                onSave = { onSave(flatFile) }
+                            )
                         }
                     }
                 }
             }
             Spacer(Modifier.height(4.dp))
+        }
+    }
+}
+
+@Composable
+private fun MagnetFolderCard(
+    folder: MagnetFileNode,
+    onClick: () -> Unit
+) {
+    val fileCount = remember(folder) { folder.totalFilesCount() }
+    val totalSize = remember(folder) { folder.totalSize() }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Folder,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(28.dp)
+            )
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    text = folder.name,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = stringResource(
+                        R.string.magnets_files_summary,
+                        fileCount,
+                        Formatters.formatBytes(totalSize)
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+@Composable
+private fun MagnetFileCard(
+    file: FlattenedMagnetFile,
+    showParentPath: Boolean,
+    isBusy: Boolean,
+    anyBusy: Boolean,
+    onDownload: () -> Unit,
+    onStream: () -> Unit,
+    onCopy: () -> Unit,
+    onSave: () -> Unit
+) {
+    val fileIcon = when {
+        Formatters.isLikelyAudioFile(file.name) -> Icons.Rounded.AudioFile
+        Formatters.isLikelyMediaFile(file.name) -> Icons.Rounded.Movie
+        else -> Icons.AutoMirrored.Rounded.InsertDriveFile
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = fileIcon,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = file.name,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    val parentDir = if (showParentPath) file.path.substringBeforeLast(" / ", "") else ""
+                    val subtitle = buildString {
+                        if (file.size > 0L) append(Formatters.formatBytes(file.size))
+                        if (parentDir.isNotBlank()) {
+                            if (isNotEmpty()) append(" • ")
+                            append(parentDir)
+                        }
+                    }
+                    if (subtitle.isNotBlank()) {
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                if (isBusy) {
+                    CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                }
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilledTonalButton(
+                    onClick = onDownload,
+                    enabled = !anyBusy,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                ) {
+                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.action_download))
+                }
+                OutlinedButton(
+                    onClick = onStream,
+                    enabled = !anyBusy,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                ) {
+                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text(stringResource(R.string.action_stream))
+                }
+                IconButton(
+                    onClick = onCopy,
+                    enabled = !anyBusy
+                ) {
+                    Icon(Icons.Rounded.ContentCopy, contentDescription = stringResource(R.string.action_copy), modifier = Modifier.size(18.dp))
+                }
+                IconButton(
+                    onClick = onSave,
+                    enabled = !anyBusy
+                ) {
+                    Icon(Icons.Rounded.BookmarkAdd, contentDescription = stringResource(R.string.action_save_link), modifier = Modifier.size(18.dp))
+                }
+            }
         }
     }
 }

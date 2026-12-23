@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cloud silhouette -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M67.5,46.5 C66.2,37.8 58.8,31.2 49.8,31.2 C42.4,31.2 36.0,35.6 33.2,42.0 C26.6,42.9 21.5,48.5 21.5,55.3 C21.5,62.7 27.5,68.7 34.9,68.7 L44.0,68.7 L44.0,61.7 L34.9,61.7 C31.4,61.7 28.5,58.8 28.5,55.3 C28.5,51.9 31.1,49.1 34.5,48.9 L37.7,48.7 L38.8,45.7 C40.5,41.2 44.8,38.2 49.8,38.2 C56.1,38.2 61.2,43.0 61.6,49.3 L61.9,52.8 L65.4,53.1 C69.1,53.4 72.0,56.5 72.0,60.3 C72.0,64.2 68.8,67.4 64.9,67.4 L64.0,67.4 L64.0,74.4 L64.9,74.4 C72.7,74.4 79.0,68.1 79.0,60.3 C79.0,53.4 74.1,47.7 67.5,46.5 Z" />
+    <!-- Central fast unlock / download bolt arrow -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M50.5,47.0 L57.5,47.0 L57.5,61.5 L63.2,61.5 L54.0,74.5 L44.8,61.5 L50.5,61.5 Z" />
+    <!-- Speed spark accent -->
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M73.5,33.0 L75.2,37.8 L80.0,39.5 L75.2,41.2 L73.5,46.0 L71.8,41.2 L67.0,39.5 L71.8,37.8 Z" />
+</vector>

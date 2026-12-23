@@ -1,3 +1,104 @@
 <resources>
     <string name="app_name">AllDebrid M3</string>
+
+    <!-- Navigation -->
+    <string name="nav_unlock">Unlock</string>
+    <string name="nav_magnets">Magnets</string>
+    <string name="nav_hosts">Hosts</string>
+    <string name="nav_history">History</string>
+    <string name="nav_account">Account</string>
+
+    <!-- Top bar titles -->
+    <string name="title_unlock">Unlock Links</string>
+    <string name="title_magnets">Magnets &amp; Torrents</string>
+    <string name="title_hosts">Hosts &amp; Quotas</string>
+    <string name="title_history">History &amp; Saved</string>
+    <string name="title_account">Account &amp; Settings</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_download">Download</string>
+    <string name="action_logout">Sign out</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_share">Share</string>
+    <string name="action_sign_in">Sign in</string>
+    <string name="action_stream">Stream</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+    <string name="download_started">Download started: %1$s</string>
+    <string name="download_failed">Download failed: %1$s</string>
+    <string name="error_no_app_found">No compatible app found</string>
+    <string name="placeholder_coming_next">This section is being built next.</string>
+
+    <!-- Auth prompt -->
+    <string name="auth_required_title">Sign in required</string>
+    <string name="auth_required_subtitle">Connect your AllDebrid account in the Account tab to use this feature.</string>
+    <string name="auth_go_to_account">Go to Account</string>
+
+    <!-- Account & Login -->
+    <string name="account_loading">Loading account…</string>
+    <string name="login_title">Connect AllDebrid</string>
+    <string name="login_subtitle">Sign in quickly with a PIN code or your personal API key.</string>
+    <string name="login_with_pin">Sign in with PIN</string>
+    <string name="pin_code_label">Your AllDebrid PIN</string>
+    <string name="pin_waiting_countdown">Waiting for approval • expires in %1$s</string>
+    <string name="pin_open_browser">Open website</string>
+    <string name="login_manual_apikey_toggle">Use manual API key instead</string>
+    <string name="login_apikey_label">AllDebrid API Key</string>
+    <string name="login_get_apikey">Get key</string>
+
+    <string name="email_verif_title">Email confirmation required</string>
+    <string name="email_verif_resend">Resend email</string>
+    <string name="email_verif_resent">Verification email resent. Waiting for confirmation…</string>
+
+    <string name="account_status_premium">Premium</string>
+    <string name="account_status_trial">Free Trial</string>
+    <string name="account_status_free">Free</string>
+    <string name="account_auto_renew">Auto-renew</string>
+    <string name="account_premium_until">Premium until</string>
+    <string name="account_fidelity_points">Fidelity points</string>
+    <string name="account_trial_quota">Remaining trial traffic: %1$s</string>
+    <string name="account_notifications_title">Account notifications</string>
+    <string name="account_logout_confirm_title">Sign out?</string>
+    <string name="account_logout_confirm_message">Your saved API key will be removed from this device.</string>
+
+    <string name="webdav_title">WebDAV Server</string>
+    <string name="webdav_subtitle">https://webdav.debrid.it • User: %1$s</string>
+    <string name="account_billing_title">Subscription &amp; Billing</string>
+    <string name="account_billing_subtitle">Manage your AllDebrid plan on alldebrid.com</string>
+    <string name="account_web_settings_title">AllDebrid Account Settings</string>
+    <string name="account_web_settings_subtitle">Manage security, history logging &amp; API keys</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Match your Material You wallpaper colors</string>
+    <string name="settings_default_player">Default Video Player</string>
+    <string name="settings_default_downloader">Default Downloader</string>
+    <string name="settings_clipboard_detect">Clipboard link detection</string>
+    <string name="settings_clipboard_detect_desc">Suggest links found in your clipboard</string>
+    <string name="settings_magnet_notifications">Magnet ready notifications</string>
+    <string name="settings_magnet_notifications_desc">Notify in background when a magnet finishes</string>
+    <string name="settings_language">App Language</string>
+    <string name="settings_language_desc">Choose a language for AllDebrid M3</string>
+    <string name="app_version_footer">AllDebrid M3 • v%1$s (%2$d)</string>
+
+    <string name="player_internal_media3">Built-in Player (Media3)</string>
+    <string name="player_external_chooser">Ask every time (External)</string>
+    <string name="player_title_default">Streaming</string>
+    <string name="player_open_external">Open in external player</string>
+
+    <string name="downloader_system">Android DownloadManager</string>
+    <string name="downloader_external_chooser">External app / Browser</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_magnets_name">Finished Magnets</string>
+    <string name="notification_channel_magnets_desc">Alerts when a magnet or torrent finishes downloading on AllDebrid</string>
+    <string name="notification_magnet_ready_title">Magnet ready</string>
 </resources>

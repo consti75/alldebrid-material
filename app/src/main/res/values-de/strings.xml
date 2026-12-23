@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">AllDebrid M3</string>
+
+    <!-- Navigation -->
+    <string name="nav_unlock">Unlock</string>
+    <string name="nav_magnets">Magnets</string>
+    <string name="nav_hosts">Hoster</string>
+    <string name="nav_history">Verlauf</string>
+    <string name="nav_account">Account</string>
+
+    <!-- Top bar titles -->
+    <string name="title_unlock">Links entsperren</string>
+    <string name="title_magnets">Magnets &amp; Torrents</string>
+    <string name="title_hosts">Hoster &amp; Quotas</string>
+    <string name="title_history">Verlauf &amp; Gespeichert</string>
+    <string name="title_account">Account &amp; Einstellungen</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_copy">Kopieren</string>
+    <string name="action_dismiss">Schließen</string>
+    <string name="action_download">Download</string>
+    <string name="action_logout">Abmelden</string>
+    <string name="action_refresh">Aktualisieren</string>
+    <string name="action_share">Teilen</string>
+    <string name="action_sign_in">Anmelden</string>
+    <string name="action_stream">Streamen</string>
+    <string name="copied_to_clipboard">In die Zwischenablage kopiert</string>
+    <string name="download_started">Download gestartet: %1$s</string>
+    <string name="download_failed">Download fehlgeschlagen: %1$s</string>
+    <string name="error_no_app_found">Keine passende App gefunden</string>
+    <string name="placeholder_coming_next">Dieser Bereich wird im nächsten Schritt aufgebaut.</string>
+
+    <!-- Auth prompt -->
+    <string name="auth_required_title">Anmeldung erforderlich</string>
+    <string name="auth_required_subtitle">Verbinde zuerst deinen AllDebrid-Account im Tab „Account“.</string>
+    <string name="auth_go_to_account">Zum Account</string>
+
+    <!-- Account & Login -->
+    <string name="account_loading">Account wird geladen…</string>
+    <string name="login_title">Mit AllDebrid verbinden</string>
+    <string name="login_subtitle">Melde dich bequem per PIN-Code oder mit deinem API-Key an.</string>
+    <string name="login_with_pin">Per PIN anmelden</string>
+    <string name="pin_code_label">Dein AllDebrid-PIN</string>
+    <string name="pin_waiting_countdown">Warte auf Bestätigung • gültig für %1$s</string>
+    <string name="pin_open_browser">Website öffnen</string>
+    <string name="login_manual_apikey_toggle">Stattdessen manuellen API-Key nutzen</string>
+    <string name="login_apikey_label">AllDebrid API-Key</string>
+    <string name="login_get_apikey">Key holen</string>
+
+    <string name="email_verif_title">E-Mail-Bestätigung erforderlich</string>
+    <string name="email_verif_resend">E-Mail erneut senden</string>
+    <string name="email_verif_resent">Bestätigungs-E-Mail erneut gesendet. Warte auf Freigabe…</string>
+
+    <string name="account_status_premium">Premium</string>
+    <string name="account_status_trial">Testphase</string>
+    <string name="account_status_free">Kostenlos</string>
+    <string name="account_auto_renew">Abo aktiv</string>
+    <string name="account_premium_until">Premium bis</string>
+    <string name="account_fidelity_points">Treuepunkte</string>
+    <string name="account_trial_quota">Verbleibendes Test-Volumen: %1$s</string>
+    <string name="account_notifications_title">Account-Benachrichtigungen</string>
+    <string name="account_logout_confirm_title">Abmelden?</string>
+    <string name="account_logout_confirm_message">Dein gespeicherter API-Key wird von diesem Gerät entfernt.</string>
+
+    <string name="webdav_title">WebDAV-Server</string>
+    <string name="webdav_subtitle">https://webdav.debrid.it • Nutzer: %1$s</string>
+    <string name="account_billing_title">Abo &amp; Abrechnung</string>
+    <string name="account_billing_subtitle">Verwalte dein AllDebrid-Abo auf alldebrid.com</string>
+    <string name="account_web_settings_title">AllDebrid Account-Einstellungen</string>
+    <string name="account_web_settings_subtitle">Sicherheit, Verlaufs-Logging &amp; API-Keys verwalten</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_title">Darstellung</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_dynamic_color">Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Material-You-Farben vom Hintergrundbild übernehmen</string>
+    <string name="settings_default_player">Standard-Videoplayer</string>
+    <string name="settings_default_downloader">Standard-Downloader</string>
+    <string name="settings_clipboard_detect">Zwischenablage-Erkennung</string>
+    <string name="settings_clipboard_detect_desc">Kopierte Links beim App-Start automatisch vorschlagen</string>
+    <string name="settings_magnet_notifications">Magnet-Benachrichtigungen</string>
+    <string name="settings_magnet_notifications_desc">Im Hintergrund benachrichtigen, sobald ein Magnet fertig ist</string>
+    <string name="settings_language">App-Sprache</string>
+    <string name="settings_language_desc">Sprache für AllDebrid M3 auswählen</string>
+    <string name="app_version_footer">AllDebrid M3 • v%1$s (%2$d)</string>
+
+    <string name="player_internal_media3">Eingebauter Player (Media3)</string>
+    <string name="player_external_chooser">Immer fragen (Extern)</string>
+    <string name="player_title_default">Streaming</string>
+    <string name="player_open_external">In externem Player öffnen</string>
+
+    <string name="downloader_system">Android DownloadManager</string>
+    <string name="downloader_external_chooser">Externe App / Browser</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_magnets_name">Fertige Magnets</string>
+    <string name="notification_channel_magnets_desc">Benachrichtigungen, sobald ein Magnet oder Torrent auf AllDebrid fertig ist</string>
+    <string name="notification_magnet_ready_title">Magnet fertig</string>
+</resources>

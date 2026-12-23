@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -14,61 +14,62 @@ import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import de.alldebrid.material.data.local.AppSettings
+import de.alldebrid.material.ui.account.AccountScreen
+import de.alldebrid.material.ui.account.AccountViewModel
+import de.alldebrid.material.ui.components.EmptyStateCard
 import de.alldebrid.material.ui.theme.AllDebridMaterialTheme
 
-private enum class AppDestination(
-    val label: String,
-    val title: String,
-    val icon: ImageVector,
-    val description: String
+enum class AppDestination(
+    @StringRes val labelRes: Int,
+    @StringRes val titleRes: Int,
+    val icon: ImageVector
 ) {
     UNLOCK(
-        label = "Unlock",
-        title = "Links entsperren",
-        icon = Icons.Rounded.Link,
-        description = "Hier kommt der Link-Unlocker, Batch-Import, Redirector-Auflösung und Zwischenablage-Erkennung hin."
+        labelRes = R.string.nav_unlock,
+        titleRes = R.string.title_unlock,
+        icon = Icons.Rounded.Link
     ),
     MAGNETS(
-        label = "Magnets",
-        title = "Magnets & Torrents",
-        icon = Icons.Rounded.CloudDownload,
-        description = "Hier kannst du Magnet-Links & .torrent-Dateien hochladen, den Fortschritt überwachen und Dateien streamen."
+        labelRes = R.string.nav_magnets,
+        titleRes = R.string.title_magnets,
+        icon = Icons.Rounded.CloudDownload
     ),
     HOSTS(
-        label = "Hoster",
-        title = "Hoster & Quotas",
-        icon = Icons.Rounded.Dns,
-        description = "Hier siehst du den Live-Status aller Hoster sowie deine persönlichen Limits und Quotas."
+        labelRes = R.string.nav_hosts,
+        titleRes = R.string.title_hosts,
+        icon = Icons.Rounded.Dns
     ),
     HISTORY(
-        label = "Verlauf",
-        title = "Verlauf & Gespeichert",
-        icon = Icons.Rounded.History,
-        description = "Hier erscheinen deine gespeicherten Links und der komplette Download-Verlauf."
+        labelRes = R.string.nav_history,
+        titleRes = R.string.title_history,
+        icon = Icons.Rounded.History
     ),
     ACCOUNT(
-        label = "Account",
-        title = "Account & Einstellungen",
-        icon = Icons.Rounded.AccountCircle,
-        description = "Hier richten wir den AllDebrid PIN-Login, Player-Präferenzen und Benachrichtigungen ein."
+        labelRes = R.string.nav_account,
+        titleRes = R.string.title_account,
+        icon = Icons.Rounded.AccountCircle
     )
 }
 
@@ -76,9 +77,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val container = (application as AllDebridApplication).container
+
         setContent {
-            AllDebridMaterialTheme {
-                AllDebridApp()
+            val settings by container.settingsRepository.settingsFlow.collectAsStateWithLifecycle(
+                initialValue = AppSettings()
+            )
+            AllDebridMaterialTheme(
+                themeMode = settings.themeMode,
+                dynamicColor = settings.dynamicColor
+            ) {
+                AllDebridApp(container = container)
             }
         }
     }
@@ -86,57 +95,60 @@ class MainActivity : ComponentActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AllDebridApp() {
+private fun AllDebridApp(container: AppContainer) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestination.UNLOCK) }
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    val accountViewModel: AccountViewModel = viewModel(
+        factory = AccountViewModel.Factory(container.repository, container.settingsRepository)
+    )
+
+    LaunchedEffect(Unit) {
+        if (container.repository.isLoggedIn) {
+            container.repository.refreshUser()
+        }
+    }
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text(text = currentDestination.title) }
+                title = { Text(text = stringResource(currentDestination.titleRes)) },
+                scrollBehavior = scrollBehavior
             )
         },
         bottomBar = {
             NavigationBar {
                 AppDestination.entries.forEach { destination ->
+                    val label = stringResource(destination.labelRes)
                     NavigationBarItem(
                         selected = destination == currentDestination,
                         onClick = { currentDestination = destination },
                         icon = {
                             Icon(
                                 imageVector = destination.icon,
-                                contentDescription = destination.label
+                                contentDescription = label
                             )
                         },
-                        label = { Text(text = destination.label) }
+                        label = { Text(text = label, maxLines = 1) }
                     )
                 }
             }
         }
     ) { innerPadding ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "Grundgerüst bereit",
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Text(
-                        text = currentDestination.description,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+            when (currentDestination) {
+                AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
+                else -> {
+                    EmptyStateCard(
+                        icon = currentDestination.icon,
+                        title = stringResource(currentDestination.titleRes),
+                        subtitle = stringResource(R.string.placeholder_coming_next),
+                        modifier = Modifier.padding(16.dp)
                     )
                 }
             }

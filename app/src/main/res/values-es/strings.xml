@@ -1,0 +1,183 @@
+<resources>
+    <string name="app_name">AllDebrid M3</string>
+
+    <!-- Navigation -->
+    <string name="nav_unlock">Desbloquear</string>
+    <string name="nav_magnets">Magnets</string>
+    <string name="nav_hosts">Servidores</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_account">Cuenta</string>
+
+    <!-- Top bar titles -->
+    <string name="title_unlock">Desbloquear enlaces</string>
+    <string name="title_magnets">Magnets y Torrents</string>
+    <string name="title_hosts">Servidores y Cuotas</string>
+    <string name="title_history">Historial y Guardados</string>
+    <string name="title_account">Cuenta y Ajustes</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Atrás</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_dismiss">Descartar</string>
+    <string name="action_download">Descargar</string>
+    <string name="action_logout">Cerrar sesión</string>
+    <string name="action_refresh">Actualizar</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_sign_in">Iniciar sesión</string>
+    <string name="action_stream">Reproducir</string>
+    <string name="copied_to_clipboard">Copiado al portapapeles</string>
+    <string name="download_started">Descarga iniciada: %1$s</string>
+    <string name="download_failed">Error en la descarga: %1$s</string>
+    <string name="error_no_app_found">No se encontró ninguna aplicación compatible</string>
+    <string name="placeholder_coming_next">Esta sección estará disponible pronto.</string>
+
+    <!-- Auth prompt -->
+    <string name="auth_required_title">Inicio de sesión requerido</string>
+    <string name="auth_required_subtitle">Conecta tu cuenta de AllDebrid en la pestaña Cuenta para usar esta función.</string>
+    <string name="auth_go_to_account">Ir a Cuenta</string>
+
+    <!-- Account & Login -->
+    <string name="account_loading">Cargando cuenta…</string>
+    <string name="login_title">Conectar AllDebrid</string>
+    <string name="login_subtitle">Inicia sesión rápidamente con un código PIN o tu clave API personal.</string>
+    <string name="login_with_pin">Iniciar sesión con PIN</string>
+    <string name="pin_code_label">Tu código PIN de AllDebrid</string>
+    <string name="pin_waiting_countdown">Esperando confirmación • caduca en %1$s</string>
+    <string name="pin_open_browser">Abrir sitio web</string>
+    <string name="login_manual_apikey_toggle">Usar clave API manual</string>
+    <string name="login_apikey_label">Clave API de AllDebrid</string>
+    <string name="login_get_apikey">Obtener clave</string>
+
+    <string name="email_verif_title">Confirmación por correo requerida</string>
+    <string name="email_verif_resend">Reenviar correo</string>
+    <string name="email_verif_resent">Correo reenviado. Esperando confirmación…</string>
+
+    <string name="account_status_premium">Premium</string>
+    <string name="account_status_trial">Prueba gratuita</string>
+    <string name="account_status_free">Gratis</string>
+    <string name="account_auto_renew">Renovación automática</string>
+    <string name="account_premium_until">Premium hasta</string>
+    <string name="account_fidelity_points">Puntos de fidelidad</string>
+    <string name="account_trial_quota">Tráfico de prueba restante: %1$s</string>
+    <string name="account_notifications_title">Notificaciones de la cuenta</string>
+    <string name="account_logout_confirm_title">¿Cerrar sesión?</string>
+    <string name="account_logout_confirm_message">Tu clave API guardada se eliminará de este dispositivo.</string>
+
+    <string name="webdav_title">Servidor WebDAV</string>
+    <string name="webdav_subtitle">https://webdav.debrid.it • Usuario: %1$s</string>
+    <string name="account_billing_title">Suscripción y Facturación</string>
+    <string name="account_billing_subtitle">Gestiona tu plan en alldebrid.com</string>
+    <string name="account_web_settings_title">Ajustes de cuenta AllDebrid</string>
+    <string name="account_web_settings_subtitle">Gestiona seguridad, historial y claves API</string>
+
+    <!-- Settings -->
+    <string name="settings_appearance_title">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="settings_dynamic_color">Color dinámico</string>
+    <string name="settings_dynamic_color_desc">Usar los colores Material You del fondo de pantalla</string>
+    <string name="settings_default_player">Reproductor predeterminado</string>
+    <string name="settings_default_downloader">Descargador predeterminado</string>
+    <string name="settings_clipboard_detect">Detección del portapapeles</string>
+    <string name="settings_clipboard_detect_desc">Sugerir enlaces encontrados en el portapapeles</string>
+    <string name="settings_magnet_notifications">Notificaciones de magnets</string>
+    <string name="settings_magnet_notifications_desc">Avisar en segundo plano cuando termine un magnet</string>
+    <string name="settings_language">Idioma de la aplicación</string>
+    <string name="settings_language_desc">Elegir idioma para AllDebrid M3</string>
+    <string name="app_version_footer">AllDebrid M3 • v%1$s (%2$d)</string>
+
+    <string name="player_internal_media3">Reproductor integrado (Media3)</string>
+    <string name="player_external_chooser">Preguntar siempre (Externo)</string>
+    <string name="player_title_default">Streaming</string>
+    <string name="player_open_external">Abrir en reproductor externo</string>
+
+    <string name="downloader_system">Android DownloadManager</string>
+    <string name="downloader_external_chooser">App externa / Navegador</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_magnets_name">Magnets finalizados</string>
+    <string name="notification_channel_magnets_desc">Avisos cuando un magnet o torrent termina en AllDebrid</string>
+    <string name="notification_magnet_ready_title">Magnet listo</string>
+
+    <!-- Unlock Screen -->
+    <string name="action_clear">Limpiar</string>
+    <string name="action_paste">Pegar</string>
+    <string name="action_save_link">Guardar enlace</string>
+    <string name="unlock_clipboard_detected">Enlace detectado en el portapapeles</string>
+    <string name="unlock_paste_and_unlock">Pegar y Desbloquear</string>
+    <string name="unlock_input_label">Enlaces (uno por línea para lote)</string>
+    <string name="unlock_input_placeholder">https://…</string>
+    <string name="unlock_password_optional">Contraseña opcional</string>
+    <string name="unlock_password_label">Contraseña del enlace</string>
+    <string name="unlock_batch_progress">Desbloqueando %1$d de %2$d…</string>
+    <string name="unlock_action_button">Desbloquear</string>
+    <string name="unlock_check_info">Comprobar info</string>
+    <string name="unlock_resolve_redirector">Redirección</string>
+    <string name="unlock_info_results_title">Info de enlaces (%1$d)</string>
+    <string name="unlock_all_valid">Desbloquear válidos (%1$d)</string>
+    <string name="unlock_results_title">Desbloqueados (%1$d)</string>
+    <string name="unlock_copy_all">Copiar todo</string>
+    <string name="unlock_empty_title">Listo para desbloquear</string>
+    <string name="unlock_empty_subtitle">Pega uno o varios enlaces de servidores, streaming o redirecciones arriba.</string>
+    <string name="unlock_delayed_waiting">Generando enlace diferido…</string>
+    <string name="unlock_delayed_waiting_eta">Generando enlace • ~%1$ds restantes</string>
+    <string name="unlock_choose_quality">Elegir calidad (%1$d)</string>
+    <string name="unlock_select_stream_title">Seleccionar calidad</string>
+
+    <!-- Magnets Screen -->
+    <string name="action_delete">Eliminar</string>
+    <string name="filter_all">Todos</string>
+    <string name="link_saved_toast">Guardado en la cuenta: %1$s</string>
+    <string name="magnets_add_magnet">Añadir Magnet</string>
+    <string name="magnets_upload_torrent">Archivo .torrent</string>
+    <string name="magnets_search_placeholder">Buscar magnets…</string>
+    <string name="magnets_filter_active">Activos</string>
+    <string name="magnets_filter_ready">Listos</string>
+    <string name="magnets_filter_error">Error</string>
+    <string name="magnets_empty_title">No se encontraron magnets</string>
+    <string name="magnets_empty_subtitle">Añade un enlace magnet o sube un archivo .torrent para procesarlo en AllDebrid.</string>
+    <string name="magnets_seeders">%1$d semillas</string>
+    <string name="magnets_open_files">Archivos</string>
+    <string name="magnets_restart">Reiniciar</string>
+    <string name="magnets_add_dialog_title">Añadir Magnet / Hash</string>
+    <string name="magnets_add_input_label">Enlaces magnet o hashes (uno por línea)</string>
+    <string name="magnets_add_confirm">Subir</string>
+    <string name="magnets_delete_confirm_title">¿Eliminar magnet?</string>
+    <string name="magnets_files_summary">%1$d archivos • %2$s</string>
+    <string name="magnets_no_files">Todavía no hay archivos disponibles para este magnet.</string>
+    <string name="magnets_torrent_read_error">No se pudo leer el archivo .torrent</string>
+
+    <!-- Hosts Screen -->
+    <string name="hosts_search_placeholder">Buscar servidores o dominios…</string>
+    <string name="hosts_tab_hosts">Servidores</string>
+    <string name="hosts_tab_quotas">Cuotas</string>
+    <string name="hosts_tab_streams">Streams</string>
+    <string name="hosts_tab_redirectors">Redirecciones</string>
+    <string name="hosts_filter_online">Solo en línea</string>
+    <string name="hosts_empty_title">Sin resultados</string>
+    <string name="hosts_empty_subtitle">Prueba a limpiar el filtro o desliza hacia abajo para actualizar.</string>
+    <string name="hosts_quotas_login_hint">Inicia sesión para ver tus límites diarios y cuotas por servidor.</string>
+    <string name="hosts_status_online">En línea</string>
+    <string name="hosts_status_offline">Fuera de línea</string>
+    <string name="hosts_quota_traffic_of">%1$s / %2$s restantes</string>
+    <string name="hosts_quota_traffic_remaining">%1$s restantes</string>
+    <string name="hosts_quota_downloads_of">%1$d / %2$d descargas restantes</string>
+    <string name="hosts_quota_downloads_remaining">%1$d descargas restantes</string>
+    <string name="hosts_simu_dl">Simultáneas: %1$d</string>
+
+    <!-- History & Saved Screen -->
+    <string name="history_tab_saved">Guardados (%1$d)</string>
+    <string name="history_tab_recent">Historial (%1$d)</string>
+    <string name="history_search_placeholder">Buscar enlaces…</string>
+    <string name="history_purge_button">Vaciar historial</string>
+    <string name="history_purge_confirm_title">¿Vaciar el historial reciente?</string>
+    <string name="history_purge_confirm_message">Esto eliminará permanentemente todos los enlaces recientes de tu historial de AllDebrid.</string>
+    <string name="history_saved_empty_title">Sin enlaces guardados</string>
+    <string name="history_saved_empty_subtitle">Guarda enlaces desbloqueados o archivos magnet para acceder a ellos aquí cuando quieras.</string>
+    <string name="history_recent_empty_title">Sin historial reciente</string>
+    <string name="history_recent_empty_subtitle">AllDebrid desactiva el historial reciente por defecto. Actívalo en los ajustes de tu cuenta para ver aquí los enlaces de los últimos 3 días.</string>
+    <string name="history_open_account_settings">Abrir ajustes de AllDebrid</string>
+</resources>

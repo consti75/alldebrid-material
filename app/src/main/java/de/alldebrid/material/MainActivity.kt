@@ -1,6 +1,10 @@
 package de.alldebrid.material
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,19 +35,26 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.ui.account.AccountScreen
 import de.alldebrid.material.ui.account.AccountViewModel
-import de.alldebrid.material.ui.components.EmptyStateCard
+import de.alldebrid.material.ui.history.HistoryScreen
+import de.alldebrid.material.ui.history.HistoryViewModel
+import de.alldebrid.material.ui.hosts.HostsScreen
+import de.alldebrid.material.ui.hosts.HostsViewModel
 import de.alldebrid.material.ui.magnets.MagnetsScreen
 import de.alldebrid.material.ui.magnets.MagnetsViewModel
 import de.alldebrid.material.ui.theme.AllDebridMaterialTheme
 import de.alldebrid.material.ui.unlock.UnlockScreen
 import de.alldebrid.material.ui.unlock.UnlockViewModel
+import de.alldebrid.material.util.Formatters
+import de.alldebrid.material.worker.MagnetCheckWorker
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 enum class AppDestination(
     @StringRes val labelRes: Int,
@@ -78,9 +89,14 @@ enum class AppDestination(
 }
 
 class MainActivity : ComponentActivity() {
+
+    private var pendingIntentState by mutableStateOf<Intent?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        pendingIntentState = intent
+
         val container = (application as AllDebridApplication).container
 
         setContent {
@@ -91,17 +107,32 @@ class MainActivity : ComponentActivity() {
                 themeMode = settings.themeMode,
                 dynamicColor = settings.dynamicColor
             ) {
-                AllDebridApp(container = container)
+                AllDebridApp(
+                    container = container,
+                    incomingIntent = pendingIntentState,
+                    onIntentConsumed = { pendingIntentState = null }
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingIntentState = intent
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AllDebridApp(container: AppContainer) {
+private fun AllDebridApp(
+    container: AppContainer,
+    incomingIntent: Intent?,
+    onIntentConsumed: () -> Unit
+) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestination.UNLOCK) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val context = LocalContext.current
 
     val accountViewModel: AccountViewModel = viewModel(
         factory = AccountViewModel.Factory(container.repository, container.settingsRepository)
@@ -112,11 +143,62 @@ private fun AllDebridApp(container: AppContainer) {
     val magnetsViewModel: MagnetsViewModel = viewModel(
         factory = MagnetsViewModel.Factory(container.repository, container.settingsRepository)
     )
+    val hostsViewModel: HostsViewModel = viewModel(
+        factory = HostsViewModel.Factory(container.repository)
+    )
+    val historyViewModel: HistoryViewModel = viewModel(
+        factory = HistoryViewModel.Factory(container.repository, container.settingsRepository)
+    )
 
     LaunchedEffect(Unit) {
+        val currentSettings = container.settingsRepository.getCurrentSettings()
+        if (currentSettings.magnetNotifications) {
+            MagnetCheckWorker.syncSchedule(context, true)
+        }
         if (container.repository.isLoggedIn) {
             container.repository.refreshUser()
         }
+    }
+
+    LaunchedEffect(incomingIntent) {
+        val intent = incomingIntent ?: return@LaunchedEffect
+        when (intent.action) {
+            MagnetCheckWorker.ACTION_OPEN_MAGNETS -> {
+                currentDestination = AppDestination.MAGNETS
+                magnetsViewModel.loadMagnets()
+            }
+
+            Intent.ACTION_SEND -> {
+                val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+                if (sharedText.isNotBlank()) {
+                    val magnets = Formatters.extractMagnets(sharedText)
+                    if (magnets.isNotEmpty()) {
+                        currentDestination = AppDestination.MAGNETS
+                        magnetsViewModel.openAddDialog(prefill = magnets.joinToString("\n"))
+                    } else {
+                        currentDestination = AppDestination.UNLOCK
+                        unlockViewModel.setIncomingLinks(sharedText, autoUnlock = false)
+                    }
+                }
+            }
+
+            Intent.ACTION_VIEW -> {
+                val dataUri = intent.data
+                if (dataUri != null) {
+                    if (dataUri.scheme.equals("magnet", ignoreCase = true)) {
+                        currentDestination = AppDestination.MAGNETS
+                        magnetsViewModel.openAddDialog(prefill = dataUri.toString())
+                    } else if (dataUri.scheme == "content" || dataUri.scheme == "file") {
+                        currentDestination = AppDestination.MAGNETS
+                        val payload = readSharedTorrent(context, dataUri)
+                        if (payload != null) {
+                            magnetsViewModel.uploadTorrentFile(payload.first, payload.second)
+                        }
+                    }
+                }
+            }
+        }
+        onIntentConsumed()
     }
 
     Scaffold(
@@ -160,16 +242,34 @@ private fun AllDebridApp(container: AppContainer) {
                     viewModel = magnetsViewModel,
                     onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
                 )
+                AppDestination.HOSTS -> HostsScreen(
+                    viewModel = hostsViewModel,
+                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                )
+                AppDestination.HISTORY -> HistoryScreen(
+                    viewModel = historyViewModel,
+                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                )
                 AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
-                else -> {
-                    EmptyStateCard(
-                        icon = currentDestination.icon,
-                        title = stringResource(currentDestination.titleRes),
-                        subtitle = stringResource(R.string.placeholder_coming_next),
-                        modifier = Modifier.padding(16.dp)
-                    )
-                }
             }
         }
     }
 }
+
+private suspend fun readSharedTorrent(context: Context, uri: Uri): Pair<String, ByteArray>? =
+    withContext(Dispatchers.IO) {
+        runCatching {
+            var name = uri.lastPathSegment?.substringAfterLast('/') ?: "shared.torrent"
+            if (uri.scheme == "content") {
+                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                    if (c.moveToFirst()) {
+                        val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        if (idx >= 0) name = c.getString(idx) ?: name
+                    }
+                }
+            }
+            val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: return@runCatching null
+            name to bytes
+        }.getOrNull()
+    }

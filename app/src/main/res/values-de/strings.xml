@@ -148,4 +148,35 @@
     <string name="magnets_files_summary">%1$d Dateien • %2$s</string>
     <string name="magnets_no_files">Noch keine Dateien für diesen Magnet verfügbar.</string>
     <string name="magnets_torrent_read_error">Die .torrent-Datei konnte nicht gelesen werden</string>
+
+    <!-- Hosts Screen -->
+    <string name="hosts_search_placeholder">Hoster oder Domains suchen…</string>
+    <string name="hosts_tab_hosts">Hoster</string>
+    <string name="hosts_tab_quotas">Quotas</string>
+    <string name="hosts_tab_streams">Streams</string>
+    <string name="hosts_tab_redirectors">Redirector</string>
+    <string name="hosts_filter_online">Nur online</string>
+    <string name="hosts_empty_title">Keine passenden Dienste</string>
+    <string name="hosts_empty_subtitle">Passe deine Suche an oder ziehe zum Aktualisieren nach unten.</string>
+    <string name="hosts_quotas_login_hint">Melde dich an, um deine persönlichen Tageslimits und Quotas pro Hoster zu sehen.</string>
+    <string name="hosts_status_online">Online</string>
+    <string name="hosts_status_offline">Offline</string>
+    <string name="hosts_quota_traffic_of">%1$s / %2$s übrig</string>
+    <string name="hosts_quota_traffic_remaining">%1$s übrig</string>
+    <string name="hosts_quota_downloads_of">%1$d / %2$d Downloads übrig</string>
+    <string name="hosts_quota_downloads_remaining">%1$d Downloads übrig</string>
+    <string name="hosts_simu_dl">Slots: %1$d</string>
+
+    <!-- History & Saved Screen -->
+    <string name="history_tab_saved">Gespeichert (%1$d)</string>
+    <string name="history_tab_recent">Verlauf (%1$d)</string>
+    <string name="history_search_placeholder">Links durchsuchen…</string>
+    <string name="history_purge_button">Verlauf leeren</string>
+    <string name="history_purge_confirm_title">Verlauf vollständig leeren?</string>
+    <string name="history_purge_confirm_message">Alle Einträge im aktuellen AllDebrid-Verlauf werden dauerhaft gelöscht.</string>
+    <string name="history_saved_empty_title">Keine gespeicherten Links</string>
+    <string name="history_saved_empty_subtitle">Speichere entsperrte Links oder Magnet-Dateien, um sie hier jederzeit griffbereit zu haben.</string>
+    <string name="history_recent_empty_title">Kein Verlauf vorhanden</string>
+    <string name="history_recent_empty_subtitle">AllDebrid deaktiviert das Verlaufs-Logging standardmäßig. Aktiviere es in deinen AllDebrid Account-Einstellungen, um Links der letzten 3 Tage hier zu sehen.</string>
+    <string name="history_open_account_settings">AllDebrid-Einstellungen öffnen</string>
 </resources>

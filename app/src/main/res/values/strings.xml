@@ -148,4 +148,35 @@
     <string name="magnets_files_summary">%1$d files • %2$s</string>
     <string name="magnets_no_files">No files available for this magnet yet.</string>
     <string name="magnets_torrent_read_error">Could not read .torrent file</string>
+
+    <!-- Hosts Screen -->
+    <string name="hosts_search_placeholder">Search hosts or domains…</string>
+    <string name="hosts_tab_hosts">Hosts</string>
+    <string name="hosts_tab_quotas">Quotas</string>
+    <string name="hosts_tab_streams">Streams</string>
+    <string name="hosts_tab_redirectors">Redirectors</string>
+    <string name="hosts_filter_online">Online only</string>
+    <string name="hosts_empty_title">No matching services</string>
+    <string name="hosts_empty_subtitle">Try clearing your search filter or pull down to refresh.</string>
+    <string name="hosts_quotas_login_hint">Sign in to view your personal daily limits and quotas per host.</string>
+    <string name="hosts_status_online">Online</string>
+    <string name="hosts_status_offline">Offline</string>
+    <string name="hosts_quota_traffic_of">%1$s / %2$s remaining</string>
+    <string name="hosts_quota_traffic_remaining">%1$s remaining</string>
+    <string name="hosts_quota_downloads_of">%1$d / %2$d downloads left</string>
+    <string name="hosts_quota_downloads_remaining">%1$d downloads left</string>
+    <string name="hosts_simu_dl">Slots: %1$d</string>
+
+    <!-- History & Saved Screen -->
+    <string name="history_tab_saved">Saved (%1$d)</string>
+    <string name="history_tab_recent">History (%1$d)</string>
+    <string name="history_search_placeholder">Search links…</string>
+    <string name="history_purge_button">Clear history</string>
+    <string name="history_purge_confirm_title">Clear recent history?</string>
+    <string name="history_purge_confirm_message">This permanently removes all recent links from your AllDebrid history.</string>
+    <string name="history_saved_empty_title">No saved links</string>
+    <string name="history_saved_empty_subtitle">Save unlocked links or magnet files to access them here anytime.</string>
+    <string name="history_recent_empty_title">No recent history</string>
+    <string name="history_recent_empty_subtitle">AllDebrid disables recent link logging by default. Enable it in your AllDebrid account settings to see links from the last 3 days here.</string>
+    <string name="history_open_account_settings">Open AllDebrid settings</string>
 </resources>

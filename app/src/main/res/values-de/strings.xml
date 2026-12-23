@@ -242,4 +242,10 @@
     <string name="update_skip">Überspringen</string>
     <string name="update_later">Später</string>
     <string name="update_page">GitHub öffnen</string>
+
+    <!-- Playback Resume -->
+    <string name="player_resume_prompt">Weiter schauen ab %1$s?</string>
+    <string name="player_resume_action">Fortsetzen</string>
+    <string name="player_start_over">Von vorn</string>
+    <string name="player_resume_badge">Weiter ab %1$s</string>
 </resources>

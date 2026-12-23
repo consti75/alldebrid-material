@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.AspectRatio
 import androidx.compose.material.icons.outlined.Forward10
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.MoreVert
@@ -64,6 +65,7 @@ import androidx.compose.material.icons.outlined.Replay10
 import androidx.compose.material.icons.outlined.ScreenRotation
 import androidx.compose.material.icons.outlined.Subtitles
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -73,6 +75,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -116,6 +119,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import de.alldebrid.material.R
+import de.alldebrid.material.data.local.PlaybackProgressStore
 import de.alldebrid.material.ui.theme.AllDebridMaterialTheme
 import de.alldebrid.material.util.Formatters
 import de.alldebrid.material.util.MediaActions
@@ -253,6 +257,7 @@ class PlayerActivity : ComponentActivity() {
         val newUrl = intent.getStringExtra(EXTRA_URL).orEmpty()
         val newTitle = intent.getStringExtra(EXTRA_TITLE).orEmpty()
         if (newUrl.isNotBlank() && newUrl != streamUrlState) {
+            persistCurrentPosition()
             streamUrlState = newUrl
             streamTitleState = newTitle
             exoPlayer?.apply {
@@ -260,6 +265,16 @@ class PlayerActivity : ComponentActivity() {
                 prepare()
                 playWhenReady = true
             }
+        }
+    }
+
+    private fun persistCurrentPosition() {
+        val player = exoPlayer ?: return
+        val key = streamTitleState.ifBlank { return }
+        val pos = player.currentPosition.coerceAtLeast(0L)
+        val dur = player.duration.coerceAtLeast(0L)
+        if (dur > 0L) {
+            PlaybackProgressStore.get(this).savePosition(key, pos, dur)
         }
     }
 
@@ -342,12 +357,14 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        persistCurrentPosition()
         if (!inPip) {
             exoPlayer?.pause()
         }
     }
 
     override fun onDestroy() {
+        persistCurrentPosition()
         runCatching { unregisterReceiver(pipReceiver) }
         exoPlayer?.release()
         exoPlayer = null
@@ -439,12 +456,34 @@ private fun FichierStyleVideoScreen(
         onDispose { player.removeListener(listener) }
     }
 
-    // Poll playback position, sleep timer, and A-B loop
-    LaunchedEffect(player, sleepMode, sleepAtMs, loopStartMs, loopEndMs) {
+    val progressStore = remember(context) { PlaybackProgressStore.get(context) }
+    var resumePromptMs by remember(title) {
+        mutableStateOf(progressStore.getPosition(title)?.positionMs)
+    }
+
+    // Auto-dismiss resume prompt after 12 seconds if ignored
+    LaunchedEffect(resumePromptMs) {
+        if (resumePromptMs != null) {
+            delay(12_000L)
+            resumePromptMs = null
+        }
+    }
+
+    // Poll playback position, sleep timer, A-B loop, and persist progress every ~5s
+    LaunchedEffect(player, title, sleepMode, sleepAtMs, loopStartMs, loopEndMs) {
+        var ticksSinceSave = 0
         while (true) {
             positionMs = player.currentPosition.coerceAtLeast(0L)
             val d = player.duration
             if (d > 0L) durationMs = d
+
+            ticksSinceSave++
+            if (ticksSinceSave >= 20) { // ~5 seconds
+                ticksSinceSave = 0
+                if (resumePromptMs == null && durationMs > 0L) {
+                    progressStore.savePosition(title, positionMs, durationMs)
+                }
+            }
 
             val start = loopStartMs
             val end = loopEndMs
@@ -586,6 +625,64 @@ private fun FichierStyleVideoScreen(
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White
             )
+        }
+
+        AnimatedVisibility(
+            visible = resumePromptMs != null && errorMessage == null && !locked,
+            enter = fadeIn(),
+            exit = fadeOut(),
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .safeDrawingPadding()
+                .padding(top = 64.dp, start = 16.dp, end = 16.dp)
+        ) {
+            val savedMs = resumePromptMs ?: 0L
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = Color(0xE61C2422),
+                contentColor = Color.White,
+                tonalElevation = 6.dp
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.History,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(22.dp)
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.player_resume_prompt,
+                            Formatters.formatDuration(savedMs)
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    Button(
+                        onClick = {
+                            player.seekTo(savedMs)
+                            positionMs = savedMs
+                            resumePromptMs = null
+                            touchCounter++
+                        }
+                    ) {
+                        Text(stringResource(R.string.player_resume_action))
+                    }
+                    TextButton(
+                        onClick = {
+                            progressStore.clearPosition(title)
+                            resumePromptMs = null
+                        }
+                    ) {
+                        Text(stringResource(R.string.player_start_over), color = Color.White.copy(alpha = 0.85f))
+                    }
+                }
+            }
         }
 
         errorMessage?.let { err ->

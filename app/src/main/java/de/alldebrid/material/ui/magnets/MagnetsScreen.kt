@@ -82,6 +82,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.alldebrid.material.R
+import de.alldebrid.material.data.local.PlaybackProgressStore
 import de.alldebrid.material.data.model.FlattenedMagnetFile
 import de.alldebrid.material.data.model.MagnetFileNode
 import de.alldebrid.material.data.model.MagnetStatus
@@ -91,6 +92,7 @@ import de.alldebrid.material.ui.components.ErrorBanner
 import de.alldebrid.material.ui.components.SignInRequiredCard
 import de.alldebrid.material.ui.components.StatusPill
 import de.alldebrid.material.util.Formatters
+import de.alldebrid.material.util.MagnetTreeOrganizer
 import de.alldebrid.material.util.MediaActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -520,9 +522,9 @@ private fun MagnetFilesBottomSheet(
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    // Unwrap a single top-level wrapper folder (e.g. "South Park" -> directly show "Season 01", "Season 02", ...)
+    // Expand slash paths, unwrap redundant single wrapper folders, and auto-group flat series into Seasons
     val rootNodes = remember(nodes) {
-        if (nodes.size == 1 && nodes[0].isFolder) nodes[0].children else nodes
+        MagnetTreeOrganizer.organize(nodes)
     }
     val totalFilesCount = remember(nodes) { nodes.sumOf { it.totalFilesCount() } }
     val allFlattenedFiles = remember(nodes) {
@@ -812,6 +814,10 @@ private fun MagnetFileCard(
     onCopy: () -> Unit,
     onSave: () -> Unit
 ) {
+    val context = LocalContext.current
+    val savedProgress = remember(file.name) {
+        PlaybackProgressStore.get(context).getPosition(file.name)
+    }
     val fileIcon = when {
         Formatters.isLikelyAudioFile(file.name) -> Icons.Rounded.AudioFile
         Formatters.isLikelyMediaFile(file.name) -> Icons.Rounded.Movie
@@ -848,6 +854,10 @@ private fun MagnetFileCard(
                     val parentDir = if (showParentPath) file.path.substringBeforeLast(" / ", "") else ""
                     val subtitle = buildString {
                         if (file.size > 0L) append(Formatters.formatBytes(file.size))
+                        if (savedProgress != null) {
+                            if (isNotEmpty()) append(" • ")
+                            append(stringResource(R.string.player_resume_badge, Formatters.formatDuration(savedProgress.positionMs)))
+                        }
                         if (parentDir.isNotBlank()) {
                             if (isNotEmpty()) append(" • ")
                             append(parentDir)
@@ -857,7 +867,7 @@ private fun MagnetFileCard(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = if (savedProgress != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

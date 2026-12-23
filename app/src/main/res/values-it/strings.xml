@@ -243,4 +243,10 @@
     <string name="update_skip">Salta</string>
     <string name="update_later">Più tardi</string>
     <string name="update_page">Apri GitHub</string>
+
+    <!-- Playback Resume -->
+    <string name="player_resume_prompt">Riprendere da %1$s?</string>
+    <string name="player_resume_action">Riprendi</string>
+    <string name="player_start_over">Dall\'inizio</string>
+    <string name="player_resume_badge">Riprendi %1$s</string>
 </resources>

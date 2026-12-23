@@ -243,4 +243,10 @@
     <string name="update_skip">Ignorer</string>
     <string name="update_later">Plus tard</string>
     <string name="update_page">Ouvrir GitHub</string>
+
+    <!-- Playback Resume -->
+    <string name="player_resume_prompt">Reprendre à %1$s ?</string>
+    <string name="player_resume_action">Reprendre</string>
+    <string name="player_start_over">Recommencer</string>
+    <string name="player_resume_badge">Reprendre %1$s</string>
 </resources>

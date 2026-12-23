@@ -242,4 +242,10 @@
     <string name="update_skip">Skip version</string>
     <string name="update_later">Later</string>
     <string name="update_page">Open GitHub</string>
+
+    <!-- Playback Resume -->
+    <string name="player_resume_prompt">Resume from %1$s?</string>
+    <string name="player_resume_action">Resume</string>
+    <string name="player_start_over">Start over</string>
+    <string name="player_resume_badge">Resume %1$s</string>
 </resources>

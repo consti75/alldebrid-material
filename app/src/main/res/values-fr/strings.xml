@@ -249,4 +249,10 @@
     <string name="player_resume_action">Reprendre</string>
     <string name="player_start_over">Recommencer</string>
     <string name="player_resume_badge">Reprendre %1$s</string>
+
+    <!-- Floating Glass Navigation Bar -->
+    <string name="settings_glass_design">Design verre</string>
+    <string name="settings_glass_design_desc">Effet verre dépoli avec flou en direct sous la barre flottante</string>
+    <string name="settings_nav_labels">Libellés de la barre</string>
+    <string name="settings_nav_labels_desc">Afficher le texte sous les icônes de la barre de navigation</string>
 </resources>

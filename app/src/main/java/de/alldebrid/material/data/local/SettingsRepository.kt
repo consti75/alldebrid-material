@@ -36,6 +36,8 @@ enum class DownloaderPreference {
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
+    val glassDesign: Boolean = true,
+    val showNavLabels: Boolean = true,
     val playerPreference: PlayerPreference = PlayerPreference.INTERNAL_MEDIA3,
     val downloaderPreference: DownloaderPreference = DownloaderPreference.SYSTEM_DOWNLOAD_MANAGER,
     val clipboardDetection: Boolean = true,
@@ -51,6 +53,8 @@ class SettingsRepository(private val context: Context) {
             themeMode = prefs[KEY_THEME_MODE]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
             dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: true,
+            glassDesign = prefs[KEY_GLASS_DESIGN] ?: true,
+            showNavLabels = prefs[KEY_SHOW_NAV_LABELS] ?: true,
             playerPreference = prefs[KEY_PLAYER]?.let { runCatching { PlayerPreference.valueOf(it) }.getOrNull() }
                 ?: PlayerPreference.INTERNAL_MEDIA3,
             downloaderPreference = prefs[KEY_DOWNLOADER]?.let { runCatching { DownloaderPreference.valueOf(it) }.getOrNull() }
@@ -71,6 +75,14 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setDynamicColor(enabled: Boolean) {
         context.settingsDataStore.edit { it[KEY_DYNAMIC_COLOR] = enabled }
+    }
+
+    suspend fun setGlassDesign(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_GLASS_DESIGN] = enabled }
+    }
+
+    suspend fun setShowNavLabels(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_SHOW_NAV_LABELS] = enabled }
     }
 
     suspend fun setPlayerPreference(preference: PlayerPreference) {
@@ -108,6 +120,8 @@ class SettingsRepository(private val context: Context) {
     companion object {
         private val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         private val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        private val KEY_GLASS_DESIGN = booleanPreferencesKey("glass_design")
+        private val KEY_SHOW_NAV_LABELS = booleanPreferencesKey("show_nav_labels")
         private val KEY_PLAYER = stringPreferencesKey("player_preference")
         private val KEY_DOWNLOADER = stringPreferencesKey("downloader_preference")
         private val KEY_CLIPBOARD_DETECTION = booleanPreferencesKey("clipboard_detection")

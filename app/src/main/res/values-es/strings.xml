@@ -249,4 +249,10 @@
     <string name="player_resume_action">Continuar</string>
     <string name="player_start_over">Desde el inicio</string>
     <string name="player_resume_badge">Seguir %1$s</string>
+
+    <!-- Floating Glass Navigation Bar -->
+    <string name="settings_glass_design">Diseño cristal</string>
+    <string name="settings_glass_design_desc">Efecto cristal esmerilado con desenfoque bajo la barra flotante</string>
+    <string name="settings_nav_labels">Etiquetas de navegación</string>
+    <string name="settings_nav_labels_desc">Mostrar los nombres debajo de los iconos en la barra inferior</string>
 </resources>

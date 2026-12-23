@@ -46,6 +46,7 @@ import de.alldebrid.material.data.model.HostServiceInfo
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.EmptyStateCard
 import de.alldebrid.material.ui.components.ErrorBanner
+import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.StatusPill
 import de.alldebrid.material.util.Formatters
 
@@ -70,7 +71,12 @@ fun HostsScreen(
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 12.dp,
+                bottom = 12.dp + LocalBottomBarSpace.current
+            ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (uiState.errorMessage != null) {

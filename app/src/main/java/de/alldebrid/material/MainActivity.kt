@@ -10,7 +10,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccountCircle
@@ -19,19 +22,19 @@ import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -42,6 +45,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import de.alldebrid.material.data.local.AppSettings
 import de.alldebrid.material.ui.account.AccountScreen
 import de.alldebrid.material.ui.account.AccountViewModel
+import de.alldebrid.material.ui.components.FloatingBarDefaults
+import de.alldebrid.material.ui.components.FloatingPillBar
+import de.alldebrid.material.ui.components.FloatingPillItem
+import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.UpdateHost
 import de.alldebrid.material.ui.history.HistoryScreen
 import de.alldebrid.material.ui.history.HistoryViewModel
@@ -54,6 +61,8 @@ import de.alldebrid.material.ui.unlock.UnlockScreen
 import de.alldebrid.material.ui.unlock.UnlockViewModel
 import de.alldebrid.material.util.Formatters
 import de.alldebrid.material.worker.MagnetCheckWorker
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -110,6 +119,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 AllDebridApp(
                     container = container,
+                    settings = settings,
                     incomingIntent = pendingIntentState,
                     onIntentConsumed = { pendingIntentState = null }
                 )
@@ -132,12 +142,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun AllDebridApp(
     container: AppContainer,
+    settings: AppSettings,
     incomingIntent: Intent?,
     onIntentConsumed: () -> Unit
 ) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestination.UNLOCK) }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val context = LocalContext.current
+    val hazeState = remember { HazeState() }
 
     val accountViewModel: AccountViewModel = viewModel(
         factory = AccountViewModel.Factory(container.repository, container.settingsRepository)
@@ -206,58 +218,67 @@ private fun AllDebridApp(
         onIntentConsumed()
     }
 
-    Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(text = stringResource(currentDestination.titleRes)) },
-                scrollBehavior = scrollBehavior
-            )
-        },
-        bottomBar = {
-            NavigationBar {
-                AppDestination.entries.forEach { destination ->
-                    val label = stringResource(destination.labelRes)
-                    NavigationBarItem(
-                        selected = destination == currentDestination,
-                        onClick = { currentDestination = destination },
-                        icon = {
-                            Icon(
-                                imageVector = destination.icon,
-                                contentDescription = label
-                            )
-                        },
-                        label = { Text(text = label, maxLines = 1) }
-                    )
+    val navBarBottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val bottomClearance = FloatingBarDefaults.BottomBarClearance + navBarBottomInset
+
+    val pillItems = AppDestination.entries.map { destination ->
+        FloatingPillItem(
+            icon = destination.icon,
+            label = stringResource(destination.labelRes),
+            selected = destination == currentDestination,
+            onClick = { currentDestination = destination }
+        )
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier
+                .fillMaxSize()
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .then(if (settings.glassDesign) Modifier.hazeSource(state = hazeState) else Modifier),
+            topBar = {
+                LargeTopAppBar(
+                    title = { Text(text = stringResource(currentDestination.titleRes)) },
+                    scrollBehavior = scrollBehavior
+                )
+            }
+        ) { innerPadding ->
+            CompositionLocalProvider(LocalBottomBarSpace provides bottomClearance) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = innerPadding.calculateTopPadding())
+                ) {
+                    when (currentDestination) {
+                        AppDestination.UNLOCK -> UnlockScreen(
+                            viewModel = unlockViewModel,
+                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                        )
+                        AppDestination.MAGNETS -> MagnetsScreen(
+                            viewModel = magnetsViewModel,
+                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                        )
+                        AppDestination.HOSTS -> HostsScreen(
+                            viewModel = hostsViewModel,
+                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                        )
+                        AppDestination.HISTORY -> HistoryScreen(
+                            viewModel = historyViewModel,
+                            onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
+                        )
+                        AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
+                    }
                 }
             }
         }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            when (currentDestination) {
-                AppDestination.UNLOCK -> UnlockScreen(
-                    viewModel = unlockViewModel,
-                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                )
-                AppDestination.MAGNETS -> MagnetsScreen(
-                    viewModel = magnetsViewModel,
-                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                )
-                AppDestination.HOSTS -> HostsScreen(
-                    viewModel = hostsViewModel,
-                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                )
-                AppDestination.HISTORY -> HistoryScreen(
-                    viewModel = historyViewModel,
-                    onNavigateToAccount = { currentDestination = AppDestination.ACCOUNT }
-                )
-                AppDestination.ACCOUNT -> AccountScreen(viewModel = accountViewModel)
-            }
-        }
+
+        FloatingPillBar(
+            items = pillItems,
+            showLabels = settings.showNavLabels,
+            glassDesign = settings.glassDesign,
+            hazeState = if (settings.glassDesign) hazeState else null,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 

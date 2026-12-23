@@ -13,8 +13,8 @@ android {
         applicationId = "de.alldebrid.material"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.0.0-pre.4"
+        versionCode = 10
+        versionName = "1.0.0-pre.5"
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
@@ -97,6 +97,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
+    implementation("dev.chrisbanes.haze:haze:1.3.1")
 
     // Networking & Serialization
     implementation("com.squareup.okhttp3:okhttp:4.12.0")

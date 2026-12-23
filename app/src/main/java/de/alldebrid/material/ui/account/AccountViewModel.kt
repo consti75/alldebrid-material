@@ -264,6 +264,14 @@ class AccountViewModel(
         viewModelScope.launch { settingsRepository.setDynamicColor(enabled) }
     }
 
+    fun setGlassDesign(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setGlassDesign(enabled) }
+    }
+
+    fun setShowNavLabels(enabled: Boolean) {
+        viewModelScope.launch { settingsRepository.setShowNavLabels(enabled) }
+    }
+
     fun setPlayerPreference(preference: PlayerPreference) {
         viewModelScope.launch { settingsRepository.setPlayerPreference(preference) }
     }

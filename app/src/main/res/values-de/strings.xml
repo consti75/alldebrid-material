@@ -248,4 +248,10 @@
     <string name="player_resume_action">Fortsetzen</string>
     <string name="player_start_over">Von vorn</string>
     <string name="player_resume_badge">Weiter ab %1$s</string>
+
+    <!-- Floating Glass Navigation Bar -->
+    <string name="settings_glass_design">Glas-Design</string>
+    <string name="settings_glass_design_desc">Durchscheinende Milchglas-Optik mit Live-Unschärfe hinter der schwebenden Leiste</string>
+    <string name="settings_nav_labels">Beschriftungen in der Leiste</string>
+    <string name="settings_nav_labels_desc">Wörter unter den Symbolen der unteren Navigationsleiste anzeigen</string>
 </resources>

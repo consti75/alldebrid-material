@@ -248,4 +248,10 @@
     <string name="player_resume_action">Resume</string>
     <string name="player_start_over">Start over</string>
     <string name="player_resume_badge">Resume %1$s</string>
+
+    <!-- Floating Glass Navigation Bar -->
+    <string name="settings_glass_design">Glass design</string>
+    <string name="settings_glass_design_desc">Translucent frosted-glass effect with live blur behind the floating bar</string>
+    <string name="settings_nav_labels">Navigation bar labels</string>
+    <string name="settings_nav_labels_desc">Show tab titles below icons in the floating bottom bar</string>
 </resources>

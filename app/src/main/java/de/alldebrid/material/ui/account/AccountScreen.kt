@@ -90,6 +90,7 @@ import de.alldebrid.material.data.local.ThemeMode
 import de.alldebrid.material.data.model.UserInfo
 import de.alldebrid.material.data.repository.AuthState
 import de.alldebrid.material.ui.components.ErrorBanner
+import de.alldebrid.material.ui.components.LocalBottomBarSpace
 import de.alldebrid.material.ui.components.StatusPill
 import de.alldebrid.material.updater.AppUpdater
 import de.alldebrid.material.util.Formatters
@@ -121,7 +122,12 @@ fun AccountScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            end = 16.dp,
+            top = 12.dp,
+            bottom = 12.dp + LocalBottomBarSpace.current
+        ),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (uiState.errorMessage != null) {
@@ -208,7 +214,9 @@ fun AccountScreen(
             AppearanceSettingsCard(
                 settings = settings,
                 onThemeModeChange = viewModel::setThemeMode,
-                onDynamicColorChange = viewModel::setDynamicColor
+                onDynamicColorChange = viewModel::setDynamicColor,
+                onGlassDesignChange = viewModel::setGlassDesign,
+                onShowNavLabelsChange = viewModel::setShowNavLabels
             )
         }
 
@@ -780,7 +788,9 @@ private fun QuickAccessCard(
 private fun AppearanceSettingsCard(
     settings: AppSettings,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onDynamicColorChange: (Boolean) -> Unit
+    onDynamicColorChange: (Boolean) -> Unit,
+    onGlassDesignChange: (Boolean) -> Unit,
+    onShowNavLabelsChange: (Boolean) -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -845,6 +855,54 @@ private fun AppearanceSettingsCard(
                         onCheckedChange = onDynamicColorChange
                     )
                 }
+            }
+
+            HorizontalDivider()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_glass_design),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_glass_design_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = settings.glassDesign,
+                    onCheckedChange = onGlassDesignChange
+                )
+            }
+
+            HorizontalDivider()
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.settings_nav_labels),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_nav_labels_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = settings.showNavLabels,
+                    onCheckedChange = onShowNavLabelsChange
+                )
             }
         }
     }

@@ -249,4 +249,10 @@
     <string name="player_resume_action">Riprendi</string>
     <string name="player_start_over">Dall\'inizio</string>
     <string name="player_resume_badge">Riprendi %1$s</string>
+
+    <!-- Floating Glass Navigation Bar -->
+    <string name="settings_glass_design">Design vetro</string>
+    <string name="settings_glass_design_desc">Effetto vetro satinato con sfocatura in tempo reale sotto la barra flottante</string>
+    <string name="settings_nav_labels">Etichette barra di navigazione</string>
+    <string name="settings_nav_labels_desc">Mostra i nomi sotto le icone nella barra inferiore</string>
 </resources>

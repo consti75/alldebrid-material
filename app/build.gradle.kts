@@ -13,8 +13,8 @@ android {
         applicationId = "de.alldebrid.material"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.0.0"
+        versionCode = 6
+        versionName = "1.0.0-pre.1"
     }
 
     val keystorePath = System.getenv("KEYSTORE_PATH")

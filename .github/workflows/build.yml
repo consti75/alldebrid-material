@@ -3,9 +3,13 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -63,6 +67,46 @@ jobs:
           name: alldebrid-material-release-apk
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/v') && steps.signing.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          APK_SRC=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          APK_OUT="${{ runner.temp }}/AllDebrid-M3-${TAG}.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          SHA256=$(sha256sum "$APK_OUT" | awk '{print $1}')
+
+          PRERELEASE_FLAG=""
+          TITLE="AllDebrid M3 ${TAG}"
+          if [[ "$TAG" == *-* ]]; then
+            PRERELEASE_FLAG="--prerelease"
+            TITLE="AllDebrid M3 ${TAG} (Pre-Release)"
+          fi
+
+          cat <<EOF | sed 's/^          //' > "${{ runner.temp }}/release-notes.md"
+          Signierte Release-APK für **AllDebrid M3 ${TAG}** (Material 3, Kotlin & Jetpack Compose).
+
+          ### Highlights
+          - **Unlock:** Einzel- & Batch-Entsperrung, Metadaten-Prüfung (\`/v4/link/infos\`), Redirector-Auflösung, verzögerte Links mit Auto-Polling, Stream-Qualitätsauswahl, Zwischenablage-Erkennung
+          - **Magnets & Torrents:** Magnet-/Hash- & \`.torrent\`-Upload, Live-Statusliste (\`/v4.1/magnet/status\`), rekursiver Dateibaum (\`/v4/magnet/files\`), Neustart & Löschen, optionale Hintergrund-Benachrichtigungen per WorkManager
+          - **Hoster & Quotas:** Live-Status aller Hoster, Streams & Redirectors plus persönliche Tageslimits & Quotas als Fortschrittsbalken
+          - **Verlauf & Gespeichert:** Gespeicherte Links & Verlauf mit Suche, Download, Stream, Speichern, Löschen & Verlauf leeren
+          - **Account & Einstellungen:** PIN-Login, E-Mail-Verifizierung, manueller API-Key-Fallback, AES-256-GCM-verschlüsselte Speicherung via Android Keystore, WebDAV-Schnellzugriff, Dynamic Color & Hell/Dunkel/System-Theme
+          - **Player & Downloader:** Eingebauter **Media3/ExoPlayer** + externe Player (VLC, MPV, MX Player, Auswahl), Android **DownloadManager** + externe Downloader (1DM, ADM, Auswahl)
+          - **Android-Integration & Sprachen:** Share-Sheet (\`ACTION_SEND\`), \`magnet:\`- & \`.torrent\`-Intents, Material You Adaptive Icon sowie **EN, DE, FR, ES, IT**
+
+          ### Prüfsumme (SHA-256)
+          \`AllDebrid-M3-${TAG}.apk\`: \`${SHA256}\`
+          EOF
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_OUT" --clobber
+          else
+            gh release create "$TAG" "$APK_OUT" $PRERELEASE_FLAG --title "$TITLE" --notes-file "${{ runner.temp }}/release-notes.md"
+          fi
 
       - name: Build Debug APK (no signing secrets configured yet)
         if: steps.signing.outputs.enabled != 'true'
